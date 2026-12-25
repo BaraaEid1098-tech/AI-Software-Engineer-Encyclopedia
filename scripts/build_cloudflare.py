@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import base64
 import gzip
+import hashlib
 import html
 import io
 import json
@@ -190,6 +191,43 @@ def add_picture_packs(site: Path) -> int:
     return len(packs)
 
 
+def stamp(site: Path) -> str:
+    """Give scripts and styles an address that changes with their content (?v=...), so that a browser keeps
+    them for good and asks the server for nothing but the page itself."""
+    names = [p for pattern in ("assets/js/*.js", "assets/css/*.css", "assets/katex/**/*.js", "assets/katex/*.css", "assets/vendor/*.js")
+             for p in sorted(site.glob(pattern))]
+    digest = hashlib.sha256()
+    for path in names:
+        digest.update(path.relative_to(site).as_posix().encode() + path.read_bytes())
+    v = "?v=" + digest.hexdigest()[:10]
+
+    def edit(rel: str, pairs: list[tuple[str, str]]) -> None:
+        text = (site / rel).read_bytes().decode("utf-8")
+        for old, new in pairs:
+            if text.count(old) != 1:
+                raise SystemExit(f"{rel}: expected once, found {text.count(old)}: {old}")
+            text = text.replace(old, new)
+        (site / rel).write_bytes(text.encode("utf-8"))
+
+    edit("assets/js/app.js", [(f"new URL('{n}.js',c.src)", f"new URL('{n}.js{v}',c.src)") for n in ("fx", "extras", "ai-copy")]
+         + [("var CLEAN=false;", "var CLEAN=true;"), ("var packed=ROOT+'assets/js/search-index.pack.js';", f"var packed=ROOT+'assets/js/search-index.pack.js{v}';"),
+            ("l.href=ROOT+'assets/js/search-index.pack.js';", f"l.href=ROOT+'assets/js/search-index.pack.js{v}';"),
+            ("+'assets/js/night-audio.js'", f"+'assets/js/night-audio.js{v}'")])
+    edit("assets/js/fx.js", [("s.src=VEN+n+'.min.js';", f"s.src=VEN+n+'.min.js{v}';"), ("new URL('why-data.js',SRC)", f"new URL('why-data.js{v}',SRC)")])
+    link = re.compile(r'((?:src|href)="(?:\.\./|/)*assets/(?:js|css|katex|vendor)/[^"?]+\.(?:js|css))"')
+    first = re.compile(r'<script defer="" src="((?:\.\./)*)assets/js/nav-data\.js')
+    for page in site.rglob("*.html"):
+        if "/assets/" in "/" + page.relative_to(site).as_posix():
+            continue
+        text = page.read_bytes().decode("utf-8")
+        new = link.sub(lambda m: f'{m[1]}{v}"', text)
+        # app.js asks for fx.js as soon as it runs: let the browser fetch both together
+        new = first.sub(lambda m: f'<link rel="preload" as="script" href="{m[1]}assets/js/fx.js{v}"/>' + m[0], new, count=1)
+        if new != text:
+            page.write_bytes(new.encode("utf-8"))
+    return v
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=ROOT.parent / "Encyclopedia-Cloudflare" / "site")
@@ -257,11 +295,14 @@ def main() -> int:
     js.write_bytes(text.replace("var SITE=null;", "var SITE=" + json.dumps(info, separators=(",", ":")) + ";").encode("utf-8"))
     print(f"picture packs for a copy opened from the disk: {add_picture_packs(site)}")
     (site / "404.html").write_text(NOT_FOUND, encoding="utf-8", newline="\n")
+    print(f"scripts and styles are kept by the browser under {stamp(site)}")
     week = "\n  Cache-Control: public, max-age=604800\n"
+    good = "\n  Cache-Control: public, max-age=31536000, immutable\n"
     domains = sorted({r.split("/")[0] for r in rels if re.match(r"\d\d-", r)})
     (site / "_headers").write_text(
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n"
-        + "\n".join(f"/{d}{week}" for d in ["assets/fonts/*", "assets/katex/*", "assets/vendor/*", "assets/themes/*"] + [f"{x}/assets/*" for x in domains]),
+        + "\n".join(f"/{d}{good}" for d in ["assets/js/*", "assets/css/*", "assets/katex/*", "assets/vendor/*", "assets/fonts/*"])
+        + "\n" + "\n".join(f"/{d}{week}" for d in ["assets/themes/*"] + [f"{x}/assets/*" for x in domains]),
         encoding="utf-8", newline="\n")
 
     all_files = [p for p in site.rglob("*") if p.is_file()]

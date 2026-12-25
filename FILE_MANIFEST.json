@@ -16174,8 +16174,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "sha256": "d4bca4bc7d0b4c3afd3b8d8a887507f4c6f150d082e876f5c5e8d749bffb3341",
-      "size": 406197
+      "sha256": "41bd7440b65e7c82eb8333fb87c16c7af04cb275518bce39dbb04c80ea69f9e0",
+      "size": 407506
     },
     {
       "path": "assets/js/extras.js",
@@ -16194,8 +16194,8 @@
     },
     {
       "path": "assets/js/fx.js",
-      "sha256": "375f78cff3a98927a000509762a709f1c6c18871ca5b3eb8010c0387fc90f304",
-      "size": 85759
+      "sha256": "8afa25f81552415ee9bbe60d569ee1386a6e03344f924df775ae4d930b521fc8",
+      "size": 87796
     },
     {
       "path": "assets/js/katex-init.js",
@@ -31999,8 +31999,8 @@
     },
     {
       "path": "assets/vendor/ScrollTrigger.min.js",
-      "sha256": "b5bb360661f478f0ff6ffa11500d8ce5e2b6aaf6f7288237cdca3aac9548035a",
-      "size": 44683
+      "sha256": "8f0016a700ac957452a206b7b035b76501452f7b701c28768a0bb775cd115e64",
+      "size": 44727
     },
     {
       "path": "assets/vendor/gsap.min.js",
@@ -32024,8 +32024,8 @@
     },
     {
       "path": "scripts/build_cloudflare.py",
-      "sha256": "45a43517a2f7e0a2983c1c0f87816d975a8671b40d09a45c05f924093ceca5e4",
-      "size": 16030
+      "sha256": "225e5834cd530cd55606c51760ff17a815505f16eb727c68d581c86e798e5327",
+      "size": 18592
     },
     {
       "path": "scripts/build_pictures.py",
