@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShopCore.Domain/ShopCore.Domain.csproj" />
+    <Project Path="src/ShopCore.Application/ShopCore.Application.csproj" />
+    <Project Path="src/ShopCore.Infrastructure/ShopCore.Infrastructure.csproj" />
+    <Project Path="src/ShopCore.Api/ShopCore.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShopCore.UnitTests/ShopCore.UnitTests.csproj" />
+    <Project Path="tests/ShopCore.IntegrationTests/ShopCore.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

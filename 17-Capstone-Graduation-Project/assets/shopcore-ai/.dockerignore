@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/__pycache__
+.git
+.env
+tests
+docs
+evals
+load

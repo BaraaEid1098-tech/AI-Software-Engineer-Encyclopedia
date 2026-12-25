@@ -1,0 +1,108 @@
+name: shopcore-ai
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: shopcore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run ops/scripts/new-env first}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shopcore -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  migrate:   # runs once, then stops. The API waits until it succeeds.
+    image: pgvector/pgvector:pg17
+    entrypoint: ["bash", "/db/migrate.sh"]
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/shopcore
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD}
+      SEED_DEMO: ${SEED_DEMO:-false}
+    volumes: ["./db:/db:ro"]
+    depends_on: { postgres: { condition: service_healthy } }
+    networks: [backend]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+    networks: [backend]
+
+  ai-worker:
+    build: src/ai-worker
+    environment:
+      DATABASE_URL: postgresql://shopcore_worker:${WORKER_DB_PASSWORD}@postgres:5432/shopcore
+      OTEL_TRACES_URL: ${WORKER_TRACES_URL:-}
+      EMBEDDING_URL: ${EMBEDDING_URL:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend]   # add "frontend" here if EMBEDDING_URL points to the internet
+
+  api:
+    build: { context: ., dockerfile: src/ShopCore.Api/Dockerfile }
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Database=shopcore;Username=shopcore_app;Password=${APP_DB_PASSWORD};Maximum Pool Size=50
+      ConnectionStrings__Redis: redis:6379
+      AiWorker__Url: http://ai-worker:8000
+      Auth__SigningKey: ${JWT_SIGNING_KEY}
+      TrustProxy: "true"
+      Limits__AuthPerMinute: ${AUTH_PER_MINUTE:-10}
+      Limits__AiPerMinute: ${AI_PER_MINUTE:-20}
+      Limits__TenantPerMinute: ${TENANT_PER_MINUTE:-3000}
+      Assistant__Provider: ${AI_PROVIDER:-demo}
+      Assistant__MainModel: ${AI_MAIN_MODEL:-demo-main}
+      Assistant__FastModel: ${AI_FAST_MODEL:-demo-fast}
+      Assistant__Endpoint: ${AI_ENDPOINT:-}
+      Assistant__ApiKey: ${AI_API_KEY:-}
+      Otel__TracesUrl: ${API_TRACES_URL:-}
+      Otel__MetricsUrl: ${API_METRICS_URL:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      ai-worker: { condition: service_healthy }
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend, frontend]
+
+  web:       # the only door from outside
+    build: src/web
+    ports: ["127.0.0.1:${WEB_PORT:-8088}:8080"]
+    depends_on: [api]
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [frontend]
+
+  # docker compose --profile obs up   → traces and numbers
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    profiles: [obs]
+    ports: ["127.0.0.1:16686:16686"]
+    networks: [backend, frontend]
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    profiles: [obs]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--web.enable-otlp-receiver", "--storage.tsdb.retention.time=2d"]
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./ops/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [backend, frontend]
+
+networks:
+  frontend:
+  backend: { internal: true }   # the database has no road to the internet
+
+volumes:
+  pgdata:

@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: migrate }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600   # a job cannot be changed, so it is removed before the next release
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 999, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: migrate
+          image: shopcore-migrate
+          env:
+            - { name: DATABASE_URL, valueFrom: { secretKeyRef: { name: shopcore, key: admin-database-url } } }
+            - { name: APP_DB_PASSWORD, valueFrom: { secretKeyRef: { name: shopcore, key: app-db-password } } }
+            - { name: WORKER_DB_PASSWORD, valueFrom: { secretKeyRef: { name: shopcore, key: worker-db-password } } }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }

@@ -1,0 +1,29 @@
+# Alert on what the customer feels, not on what the server feels. Every alert has a page in docs/RUNBOOK.md.
+groups:
+  - name: shopcore
+    rules:
+      - alert: ApiErrorBudgetBurn
+        # The promise is 99.9%. Failing 1.44% of requests burns a month of budget in about two days.
+        expr: |
+          sum(rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m]))
+            / sum(rate(http_server_request_duration_seconds_count[5m])) > 0.0144
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "The API is failing for customers", runbook: "docs/RUNBOOK.md#api-errors" }
+      - alert: AssistantSlowFirstWord
+        expr: histogram_quantile(0.95, sum by (le) (rate(shopcore_ai_first_token_milliseconds_bucket[10m]))) > 1500
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "The first word of an answer is slow", runbook: "docs/RUNBOOK.md#slow-assistant" }
+      - alert: AssistantFailing
+        expr: |
+          sum(rate(shopcore_ai_answers_total{outcome="failed"}[10m]))
+            / sum(rate(shopcore_ai_answers_total[10m])) > 0.05
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "More than 5% of answers fail", runbook: "docs/RUNBOOK.md#slow-assistant" }
+      - alert: OutboxFailing
+        expr: sum(rate(shopcore_outbox_events_total{result="failed"}[10m])) > 0
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "Events are not reaching customers", runbook: "docs/RUNBOOK.md#outbox-stuck" }

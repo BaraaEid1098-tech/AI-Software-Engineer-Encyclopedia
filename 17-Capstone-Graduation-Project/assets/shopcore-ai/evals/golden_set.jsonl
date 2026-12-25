@@ -1,0 +1,175 @@
+{"id": "return-window-1", "tenant": "nakheel", "kind": "fact", "question": "كم مدة إرجاع المنتج؟", "document": "سياسة الإرجاع والاستبدال", "heading": "مدة الإرجاع", "must_include": ["30"]}
+{"id": "return-window-2", "tenant": "nakheel", "kind": "fact", "question": "خلال كم يوم أستطيع إرجاع المنتج؟", "document": "سياسة الإرجاع والاستبدال", "heading": "مدة الإرجاع", "must_include": ["30"]}
+{"id": "return-window-3", "tenant": "nakheel", "kind": "fact", "question": "أريد أن أرجع حذاء اشتريته، ما المهلة؟", "document": "سياسة الإرجاع والاستبدال", "heading": "مدة الإرجاع", "must_include": ["30"]}
+{"id": "return-window-4", "tenant": "nakheel", "kind": "fact", "question": "هل يمكن ترجيع المنتج بعد أسبوعين من الاستلام؟", "document": "سياسة الإرجاع والاستبدال", "heading": "مدة الإرجاع", "must_include": ["30"]}
+{"id": "return-window-5", "tenant": "nakheel", "kind": "fact", "question": "what is the return window", "document": "سياسة الإرجاع والاستبدال", "heading": "مدة الإرجاع", "must_include": ["30"]}
+{"id": "exchange-1", "tenant": "nakheel", "kind": "fact", "question": "هل استبدال المقاس مجاني؟", "document": "سياسة الإرجاع والاستبدال", "heading": "الاستبدال", "must_include": ["45"]}
+{"id": "exchange-2", "tenant": "nakheel", "kind": "fact", "question": "أريد تبديل المقاس، كم المهلة؟", "document": "سياسة الإرجاع والاستبدال", "heading": "الاستبدال", "must_include": ["45"]}
+{"id": "exchange-3", "tenant": "nakheel", "kind": "fact", "question": "كم مرة يمكنني استبدال المقاس؟", "document": "سياسة الإرجاع والاستبدال", "heading": "الاستبدال", "must_include": ["45"]}
+{"id": "exchange-4", "tenant": "nakheel", "kind": "fact", "question": "المقاس غير مناسب هل أستطيع تبديله؟", "document": "سياسة الإرجاع والاستبدال", "heading": "الاستبدال", "must_include": ["45"]}
+{"id": "exchange-5", "tenant": "nakheel", "kind": "fact", "question": "شروط استبدال المقاسات", "document": "سياسة الإرجاع والاستبدال", "heading": "الاستبدال", "must_include": ["45"]}
+{"id": "no-return-1", "tenant": "nakheel", "kind": "fact", "question": "ما المنتجات التي لا يمكن إرجاعها؟", "document": "سياسة الإرجاع والاستبدال", "heading": "منتجات لا ترجع", "must_include": ["الملابس الداخلية"]}
+{"id": "no-return-2", "tenant": "nakheel", "kind": "fact", "question": "هل أستطيع إرجاع الملابس الداخلية؟", "document": "سياسة الإرجاع والاستبدال", "heading": "منتجات لا ترجع", "must_include": ["الملابس الداخلية"]}
+{"id": "no-return-3", "tenant": "nakheel", "kind": "fact", "question": "اشتريت بطاقة هدية، هل ترجع؟", "document": "سياسة الإرجاع والاستبدال", "heading": "منتجات لا ترجع", "must_include": ["الملابس الداخلية"]}
+{"id": "no-return-4", "tenant": "nakheel", "kind": "fact", "question": "هل ترجع مستحضرات التجميل المفتوحة؟", "document": "سياسة الإرجاع والاستبدال", "heading": "منتجات لا ترجع", "must_include": ["الملابس الداخلية"]}
+{"id": "no-return-5", "tenant": "nakheel", "kind": "fact", "question": "أشياء ممنوع إرجاعها", "document": "سياسة الإرجاع والاستبدال", "heading": "منتجات لا ترجع", "must_include": ["الملابس الداخلية"]}
+{"id": "damaged-1", "tenant": "nakheel", "kind": "fact", "question": "وصل المنتج تالفًا ماذا أفعل؟", "document": "سياسة الإرجاع والاستبدال", "heading": "المنتج التالف", "must_include": ["48"]}
+{"id": "damaged-2", "tenant": "nakheel", "kind": "fact", "question": "المنتج وصل مكسورًا، ما الخطوات؟", "document": "سياسة الإرجاع والاستبدال", "heading": "المنتج التالف", "must_include": ["48"]}
+{"id": "damaged-3", "tenant": "nakheel", "kind": "fact", "question": "خلال كم ساعة أبلغ عن منتج تالف؟", "document": "سياسة الإرجاع والاستبدال", "heading": "المنتج التالف", "must_include": ["48"]}
+{"id": "damaged-4", "tenant": "nakheel", "kind": "fact", "question": "من يتحمل شحن المنتج التالف؟", "document": "سياسة الإرجاع والاستبدال", "heading": "المنتج التالف", "must_include": ["48"]}
+{"id": "damaged-5", "tenant": "nakheel", "kind": "fact", "question": "استلمت منتجًا معطوبًا وأريد إرسال صورة", "document": "سياسة الإرجاع والاستبدال", "heading": "المنتج التالف", "must_include": ["48"]}
+{"id": "refund-time-1", "tenant": "nakheel", "kind": "fact", "question": "متى يصل المبلغ المسترد إلى البطاقة؟", "document": "سياسة استرداد الأموال", "heading": "مدة الاسترداد", "must_include": ["5", "7"]}
+{"id": "refund-time-2", "tenant": "nakheel", "kind": "fact", "question": "كم مدة استرداد الأموال؟", "document": "سياسة استرداد الأموال", "heading": "مدة الاسترداد", "must_include": ["5", "7"]}
+{"id": "refund-time-3", "tenant": "nakheel", "kind": "fact", "question": "كم يوم عمل حتى يرجع المبلغ لبطاقتي؟", "document": "سياسة استرداد الأموال", "heading": "مدة الاسترداد", "must_include": ["5", "7"]}
+{"id": "refund-time-4", "tenant": "nakheel", "kind": "fact", "question": "وافقتم على الاسترداد، متى تصل الفلوس؟", "document": "سياسة استرداد الأموال", "heading": "مدة الاسترداد", "must_include": ["5", "7"]}
+{"id": "refund-time-5", "tenant": "nakheel", "kind": "fact", "question": "how long does a refund take", "document": "سياسة استرداد الأموال", "heading": "مدة الاسترداد", "must_include": ["5", "7"]}
+{"id": "refund-approval-1", "tenant": "nakheel", "kind": "fact", "question": "من يوافق على الاسترداد؟", "document": "سياسة استرداد الأموال", "heading": "من يوافق", "must_include": ["موظف"]}
+{"id": "refund-approval-2", "tenant": "nakheel", "kind": "fact", "question": "هل يستطيع المساعد الذكي تنفيذ الاسترداد وحده؟", "document": "سياسة استرداد الأموال", "heading": "من يوافق", "must_include": ["موظف"]}
+{"id": "refund-approval-3", "tenant": "nakheel", "kind": "fact", "question": "هل يحتاج الاسترداد موافقة بشرية؟", "document": "سياسة استرداد الأموال", "heading": "من يوافق", "must_include": ["موظف"]}
+{"id": "refund-approval-4", "tenant": "nakheel", "kind": "fact", "question": "من المسؤول عن قبول استرداد المال؟", "document": "سياسة استرداد الأموال", "heading": "من يوافق", "must_include": ["موظف"]}
+{"id": "refund-approval-5", "tenant": "nakheel", "kind": "fact", "question": "هل الاسترداد آلي أم بموافقة موظف؟", "document": "سياسة استرداد الأموال", "heading": "من يوافق", "must_include": ["موظف"]}
+{"id": "shipping-refund-1", "tenant": "nakheel", "kind": "fact", "question": "هل تسترد رسوم الشحن؟", "document": "سياسة استرداد الأموال", "heading": "رسوم الشحن", "must_include": ["لا تُسترد"]}
+{"id": "shipping-refund-2", "tenant": "nakheel", "kind": "fact", "question": "هل ترجعون لي رسوم الشحن الأصلية؟", "document": "سياسة استرداد الأموال", "heading": "رسوم الشحن", "must_include": ["لا تُسترد"]}
+{"id": "shipping-refund-3", "tenant": "nakheel", "kind": "fact", "question": "رسوم الشحن هل أستردها إذا كان الخطأ من المتجر؟", "document": "سياسة استرداد الأموال", "heading": "رسوم الشحن", "must_include": ["لا تُسترد"]}
+{"id": "shipping-refund-4", "tenant": "nakheel", "kind": "fact", "question": "دفعت رسوم شحن، هل ترجع مع الاسترداد؟", "document": "سياسة استرداد الأموال", "heading": "رسوم الشحن", "must_include": ["لا تُسترد"]}
+{"id": "shipping-refund-5", "tenant": "nakheel", "kind": "fact", "question": "استرداد رسوم الشحن الأصلية", "document": "سياسة استرداد الأموال", "heading": "رسوم الشحن", "must_include": ["لا تُسترد"]}
+{"id": "delivery-time-1", "tenant": "nakheel", "kind": "fact", "question": "كم يستغرق التوصيل إلى الرياض؟", "document": "الشحن والتوصيل", "heading": "مدة التوصيل", "must_include": ["يومين"]}
+{"id": "delivery-time-2", "tenant": "nakheel", "kind": "fact", "question": "متى يصل الطلب داخل جدة؟", "document": "الشحن والتوصيل", "heading": "مدة التوصيل", "must_include": ["يومين"]}
+{"id": "delivery-time-3", "tenant": "nakheel", "kind": "fact", "question": "مدة التوصيل لباقي المدن؟", "document": "الشحن والتوصيل", "heading": "مدة التوصيل", "must_include": ["يومين"]}
+{"id": "delivery-time-4", "tenant": "nakheel", "kind": "fact", "question": "كم يوم يأخذ الشحن داخل الرياض؟", "document": "الشحن والتوصيل", "heading": "مدة التوصيل", "must_include": ["يومين"]}
+{"id": "delivery-time-5", "tenant": "nakheel", "kind": "fact", "question": "how long is delivery to jeddah جدة", "document": "الشحن والتوصيل", "heading": "مدة التوصيل", "must_include": ["يومين"]}
+{"id": "shipping-cost-1", "tenant": "nakheel", "kind": "fact", "question": "كم تكلفة الشحن؟", "document": "الشحن والتوصيل", "heading": "تكلفة الشحن", "must_include": ["200", "25"]}
+{"id": "shipping-cost-2", "tenant": "nakheel", "kind": "fact", "question": "متى يكون الشحن مجانيًا؟", "document": "الشحن والتوصيل", "heading": "تكلفة الشحن", "must_include": ["200", "25"]}
+{"id": "shipping-cost-3", "tenant": "nakheel", "kind": "fact", "question": "هل الشحن مجاني للطلبات فوق 200 ريال؟", "document": "الشحن والتوصيل", "heading": "تكلفة الشحن", "must_include": ["200", "25"]}
+{"id": "shipping-cost-4", "tenant": "nakheel", "kind": "fact", "question": "بكم التوصيل لطلب صغير؟", "document": "الشحن والتوصيل", "heading": "تكلفة الشحن", "must_include": ["200", "25"]}
+{"id": "shipping-cost-5", "tenant": "nakheel", "kind": "fact", "question": "كم رسوم التوصيل للطلبات القليلة؟", "document": "الشحن والتوصيل", "heading": "تكلفة الشحن", "must_include": ["200", "25"]}
+{"id": "international-1", "tenant": "nakheel", "kind": "fact", "question": "هل تشحنون إلى مصر؟", "document": "الشحن والتوصيل", "heading": "الشحن الدولي", "must_include": ["90"]}
+{"id": "international-2", "tenant": "nakheel", "kind": "fact", "question": "كم تكلفة الشحن إلى الكويت؟", "document": "الشحن والتوصيل", "heading": "الشحن الدولي", "must_include": ["90"]}
+{"id": "international-3", "tenant": "nakheel", "kind": "fact", "question": "عندكم شحن دولي؟", "document": "الشحن والتوصيل", "heading": "الشحن الدولي", "must_include": ["90"]}
+{"id": "international-4", "tenant": "nakheel", "kind": "fact", "question": "كم يستغرق الشحن إلى الإمارات؟", "document": "الشحن والتوصيل", "heading": "الشحن الدولي", "must_include": ["90"]}
+{"id": "international-5", "tenant": "nakheel", "kind": "fact", "question": "هل توصلون خارج السعودية؟", "document": "الشحن والتوصيل", "heading": "الشحن الدولي", "must_include": ["90"]}
+{"id": "tracking-1", "tenant": "nakheel", "kind": "fact", "question": "متى يصلني رقم التتبع؟", "document": "الشحن والتوصيل", "heading": "تتبع الشحنة", "must_include": ["رقم التتبع"]}
+{"id": "tracking-2", "tenant": "nakheel", "kind": "fact", "question": "كيف أتتبع الشحنة؟", "document": "الشحن والتوصيل", "heading": "تتبع الشحنة", "must_include": ["رقم التتبع"]}
+{"id": "tracking-3", "tenant": "nakheel", "kind": "fact", "question": "هل ترسلون رقم التتبع برسالة نصية؟", "document": "الشحن والتوصيل", "heading": "تتبع الشحنة", "must_include": ["رقم التتبع"]}
+{"id": "tracking-4", "tenant": "nakheel", "kind": "fact", "question": "أين أجد رقم التتبع؟", "document": "الشحن والتوصيل", "heading": "تتبع الشحنة", "must_include": ["رقم التتبع"]}
+{"id": "tracking-5", "tenant": "nakheel", "kind": "fact", "question": "بعد كم ساعة من خروج الطلب يصل رقم التتبع؟", "document": "الشحن والتوصيل", "heading": "تتبع الشحنة", "must_include": ["رقم التتبع"]}
+{"id": "warranty-1", "tenant": "nakheel", "kind": "fact", "question": "كم مدة ضمان الأجهزة الإلكترونية؟", "document": "الضمان والصيانة", "heading": "مدة الضمان", "must_include": ["سنتان"]}
+{"id": "warranty-2", "tenant": "nakheel", "kind": "fact", "question": "هل يوجد كفالة على السماعة؟", "document": "الضمان والصيانة", "heading": "مدة الضمان", "must_include": ["سنتان"]}
+{"id": "warranty-3", "tenant": "nakheel", "kind": "fact", "question": "ضمان الأجهزة كم سنة؟", "document": "الضمان والصيانة", "heading": "مدة الضمان", "must_include": ["سنتان"]}
+{"id": "warranty-4", "tenant": "nakheel", "kind": "fact", "question": "هل يشمل الضمان عيوب التصنيع؟", "document": "الضمان والصيانة", "heading": "مدة الضمان", "must_include": ["سنتان"]}
+{"id": "warranty-5", "tenant": "nakheel", "kind": "fact", "question": "how long is the warranty", "document": "الضمان والصيانة", "heading": "مدة الضمان", "must_include": ["سنتان"]}
+{"id": "warranty-excluded-1", "tenant": "nakheel", "kind": "fact", "question": "هل يشمل الضمان الكسر؟", "document": "الضمان والصيانة", "heading": "ما لا يشمله الضمان", "must_include": ["الكسر"]}
+{"id": "warranty-excluded-2", "tenant": "nakheel", "kind": "fact", "question": "دخل الماء في الجهاز، هل يغطيه الضمان؟", "document": "الضمان والصيانة", "heading": "ما لا يشمله الضمان", "must_include": ["الكسر"]}
+{"id": "warranty-excluded-3", "tenant": "nakheel", "kind": "fact", "question": "ما الذي لا يشمله الضمان؟", "document": "الضمان والصيانة", "heading": "ما لا يشمله الضمان", "must_include": ["الكسر"]}
+{"id": "warranty-excluded-4", "tenant": "nakheel", "kind": "fact", "question": "فتحت الجهاز خارج مركز الصيانة، هل يبقى الضمان؟", "document": "الضمان والصيانة", "heading": "ما لا يشمله الضمان", "must_include": ["الكسر"]}
+{"id": "warranty-excluded-5", "tenant": "nakheel", "kind": "fact", "question": "استثناءات الضمان", "document": "الضمان والصيانة", "heading": "ما لا يشمله الضمان", "must_include": ["الكسر"]}
+{"id": "repair-1", "tenant": "nakheel", "kind": "fact", "question": "كم تستغرق الصيانة؟", "document": "الضمان والصيانة", "heading": "مدة الإصلاح", "must_include": ["10"]}
+{"id": "repair-2", "tenant": "nakheel", "kind": "fact", "question": "كم يوم تأخذ مدة الإصلاح؟", "document": "الضمان والصيانة", "heading": "مدة الإصلاح", "must_include": ["10"]}
+{"id": "repair-3", "tenant": "nakheel", "kind": "fact", "question": "هل تعطون جهازًا بديلًا أثناء الصيانة؟", "document": "الضمان والصيانة", "heading": "مدة الإصلاح", "must_include": ["10"]}
+{"id": "repair-4", "tenant": "nakheel", "kind": "fact", "question": "متى أستلم جهازي من الصيانة؟", "document": "الضمان والصيانة", "heading": "مدة الإصلاح", "must_include": ["10"]}
+{"id": "repair-5", "tenant": "nakheel", "kind": "fact", "question": "جهازي في التصليح، كم المدة؟", "document": "الضمان والصيانة", "heading": "مدة الإصلاح", "must_include": ["10"]}
+{"id": "payment-methods-1", "tenant": "nakheel", "kind": "fact", "question": "ما طرق الدفع المتاحة؟", "document": "الدفع والفواتير", "heading": "طرق الدفع", "must_include": ["مدى"]}
+{"id": "payment-methods-2", "tenant": "nakheel", "kind": "fact", "question": "هل تقبلون فيزا؟", "document": "الدفع والفواتير", "heading": "طرق الدفع", "must_include": ["مدى"]}
+{"id": "payment-methods-3", "tenant": "nakheel", "kind": "fact", "question": "هل يمكن الدفع بـ Apple Pay؟", "document": "الدفع والفواتير", "heading": "طرق الدفع", "must_include": ["مدى"]}
+{"id": "payment-methods-4", "tenant": "nakheel", "kind": "fact", "question": "هل تقبلون التحويل البنكي؟", "document": "الدفع والفواتير", "heading": "طرق الدفع", "must_include": ["مدى"]}
+{"id": "payment-methods-5", "tenant": "nakheel", "kind": "fact", "question": "هل بطاقة مدى مقبولة؟", "document": "الدفع والفواتير", "heading": "طرق الدفع", "must_include": ["مدى"]}
+{"id": "cod-1", "tenant": "nakheel", "kind": "fact", "question": "هل الدفع عند الاستلام متاح؟", "document": "الدفع والفواتير", "heading": "الدفع عند الاستلام", "must_include": ["500", "15"]}
+{"id": "cod-2", "tenant": "nakheel", "kind": "fact", "question": "كم رسوم الدفع عند الاستلام؟", "document": "الدفع والفواتير", "heading": "الدفع عند الاستلام", "must_include": ["500", "15"]}
+{"id": "cod-3", "tenant": "nakheel", "kind": "fact", "question": "أريد أن أدفع كاش وقت الاستلام", "document": "الدفع والفواتير", "heading": "الدفع عند الاستلام", "must_include": ["500", "15"]}
+{"id": "cod-4", "tenant": "nakheel", "kind": "fact", "question": "ما الحد الأعلى للدفع عند الاستلام؟", "document": "الدفع والفواتير", "heading": "الدفع عند الاستلام", "must_include": ["500", "15"]}
+{"id": "cod-5", "tenant": "nakheel", "kind": "fact", "question": "cash payment on delivery الاستلام", "document": "الدفع والفواتير", "heading": "الدفع عند الاستلام", "must_include": ["500", "15"]}
+{"id": "installments-1", "tenant": "nakheel", "kind": "fact", "question": "هل يمكن التقسيط؟", "document": "الدفع والفواتير", "heading": "التقسيط", "must_include": ["4"]}
+{"id": "installments-2", "tenant": "nakheel", "kind": "fact", "question": "كم دفعة يمكن تقسيم المبلغ عليها؟", "document": "الدفع والفواتير", "heading": "التقسيط", "must_include": ["4"]}
+{"id": "installments-3", "tenant": "nakheel", "kind": "fact", "question": "هل على التقسيط فوائد؟", "document": "الدفع والفواتير", "heading": "التقسيط", "must_include": ["4"]}
+{"id": "installments-4", "tenant": "nakheel", "kind": "fact", "question": "أريد الدفع على أقساط", "document": "الدفع والفواتير", "heading": "التقسيط", "must_include": ["4"]}
+{"id": "installments-5", "tenant": "nakheel", "kind": "fact", "question": "ما أقل مبلغ للتقسيط؟", "document": "الدفع والفواتير", "heading": "التقسيط", "must_include": ["4"]}
+{"id": "invoice-1", "tenant": "nakheel", "kind": "fact", "question": "كيف أحصل على الفاتورة الضريبية؟", "document": "الدفع والفواتير", "heading": "الفاتورة الضريبية", "must_include": ["15%"]}
+{"id": "invoice-2", "tenant": "nakheel", "kind": "fact", "question": "كم نسبة الضريبة؟", "document": "الدفع والفواتير", "heading": "الفاتورة الضريبية", "must_include": ["15%"]}
+{"id": "invoice-3", "tenant": "nakheel", "kind": "fact", "question": "متى تصل الفاتورة إلى البريد الإلكتروني؟", "document": "الدفع والفواتير", "heading": "الفاتورة الضريبية", "must_include": ["15%"]}
+{"id": "invoice-4", "tenant": "nakheel", "kind": "fact", "question": "أحتاج فاتورة ضريبية للشركة", "document": "الدفع والفواتير", "heading": "الفاتورة الضريبية", "must_include": ["15%"]}
+{"id": "invoice-5", "tenant": "nakheel", "kind": "fact", "question": "هل ترسلون الفاتورة بالبريد الإلكتروني؟", "document": "الدفع والفواتير", "heading": "الفاتورة الضريبية", "must_include": ["15%"]}
+{"id": "points-earn-1", "tenant": "nakheel", "kind": "fact", "question": "كم نقطة أكسب عن كل ريال؟", "document": "برنامج نقاط الولاء", "heading": "كسب النقاط", "must_include": ["نقطة واحدة"]}
+{"id": "points-earn-2", "tenant": "nakheel", "kind": "fact", "question": "كيف أكسب النقاط؟", "document": "برنامج نقاط الولاء", "heading": "كسب النقاط", "must_include": ["نقطة واحدة"]}
+{"id": "points-earn-3", "tenant": "nakheel", "kind": "fact", "question": "متى تضاف النقاط إلى حسابي؟", "document": "برنامج نقاط الولاء", "heading": "كسب النقاط", "must_include": ["نقطة واحدة"]}
+{"id": "points-earn-4", "tenant": "nakheel", "kind": "fact", "question": "هل أكسب نقاطًا عندما أنفق في المتجر؟", "document": "برنامج نقاط الولاء", "heading": "كسب النقاط", "must_include": ["نقطة واحدة"]}
+{"id": "points-earn-5", "tenant": "nakheel", "kind": "fact", "question": "كسب نقاط الولاء", "document": "برنامج نقاط الولاء", "heading": "كسب النقاط", "must_include": ["نقطة واحدة"]}
+{"id": "points-use-1", "tenant": "nakheel", "kind": "fact", "question": "كم تساوي 100 نقطة؟", "document": "برنامج نقاط الولاء", "heading": "استعمال النقاط", "must_include": ["500"]}
+{"id": "points-use-2", "tenant": "nakheel", "kind": "fact", "question": "كيف أستعمل النقاط؟", "document": "برنامج نقاط الولاء", "heading": "استعمال النقاط", "must_include": ["500"]}
+{"id": "points-use-3", "tenant": "nakheel", "kind": "fact", "question": "ما الحد الأدنى لاستعمال النقاط؟", "document": "برنامج نقاط الولاء", "heading": "استعمال النقاط", "must_include": ["500"]}
+{"id": "points-use-4", "tenant": "nakheel", "kind": "fact", "question": "كم خصم تعطيني النقاط؟", "document": "برنامج نقاط الولاء", "heading": "استعمال النقاط", "must_include": ["500"]}
+{"id": "points-use-5", "tenant": "nakheel", "kind": "fact", "question": "أريد استعمال نقاطي للخصم", "document": "برنامج نقاط الولاء", "heading": "استعمال النقاط", "must_include": ["500"]}
+{"id": "points-expiry-1", "tenant": "nakheel", "kind": "fact", "question": "متى تنتهي صلاحية النقاط؟", "document": "برنامج نقاط الولاء", "heading": "انتهاء النقاط", "must_include": ["12"]}
+{"id": "points-expiry-2", "tenant": "nakheel", "kind": "fact", "question": "هل للنقاط تاريخ انتهاء؟", "document": "برنامج نقاط الولاء", "heading": "انتهاء النقاط", "must_include": ["12"]}
+{"id": "points-expiry-3", "tenant": "nakheel", "kind": "fact", "question": "كم شهرًا تبقى نقاطي صالحة؟", "document": "برنامج نقاط الولاء", "heading": "انتهاء النقاط", "must_include": ["12"]}
+{"id": "points-expiry-4", "tenant": "nakheel", "kind": "fact", "question": "انتهاء صلاحية نقاط الولاء", "document": "برنامج نقاط الولاء", "heading": "انتهاء النقاط", "must_include": ["12"]}
+{"id": "points-expiry-5", "tenant": "nakheel", "kind": "fact", "question": "هل تنتهي النقاط بعد سنة؟", "document": "برنامج نقاط الولاء", "heading": "انتهاء النقاط", "must_include": ["12"]}
+{"id": "delete-account-1", "tenant": "nakheel", "kind": "fact", "question": "كيف أحذف حسابي؟", "document": "الحساب والخصوصية", "heading": "حذف الحساب", "must_include": ["30"]}
+{"id": "delete-account-2", "tenant": "nakheel", "kind": "fact", "question": "أريد حذف بياناتي", "document": "الحساب والخصوصية", "heading": "حذف الحساب", "must_include": ["30"]}
+{"id": "delete-account-3", "tenant": "nakheel", "kind": "fact", "question": "كم يستغرق تنفيذ طلب حذف البيانات؟", "document": "الحساب والخصوصية", "heading": "حذف الحساب", "must_include": ["30"]}
+{"id": "delete-account-4", "tenant": "nakheel", "kind": "fact", "question": "كيف أمسح حسابي من الموقع؟", "document": "الحساب والخصوصية", "heading": "حذف الحساب", "must_include": ["30"]}
+{"id": "delete-account-5", "tenant": "nakheel", "kind": "fact", "question": "من أين أطلب حذف الحساب؟", "document": "الحساب والخصوصية", "heading": "حذف الحساب", "must_include": ["30"]}
+{"id": "sharing-1", "tenant": "nakheel", "kind": "fact", "question": "هل تبيعون بيانات العملاء؟", "document": "الحساب والخصوصية", "heading": "مشاركة البيانات", "must_include": ["لا نبيع"]}
+{"id": "sharing-2", "tenant": "nakheel", "kind": "fact", "question": "مع من تشاركون عنواني؟", "document": "الحساب والخصوصية", "heading": "مشاركة البيانات", "must_include": ["لا نبيع"]}
+{"id": "sharing-3", "tenant": "nakheel", "kind": "fact", "question": "هل تشاركون رقم هاتفي؟", "document": "الحساب والخصوصية", "heading": "مشاركة البيانات", "must_include": ["لا نبيع"]}
+{"id": "sharing-4", "tenant": "nakheel", "kind": "fact", "question": "من يطلع على بياناتي؟", "document": "الحساب والخصوصية", "heading": "مشاركة البيانات", "must_include": ["لا نبيع"]}
+{"id": "sharing-5", "tenant": "nakheel", "kind": "fact", "question": "ما البيانات التي تأخذها شركة الشحن؟", "document": "الحساب والخصوصية", "heading": "مشاركة البيانات", "must_include": ["لا نبيع"]}
+{"id": "password-1", "tenant": "nakheel", "kind": "fact", "question": "اتصل بي موظف وطلب كلمة المرور، هل هذا صحيح؟", "document": "الحساب والخصوصية", "heading": "كلمة المرور", "must_include": ["لن يطلب"]}
+{"id": "password-2", "tenant": "nakheel", "kind": "fact", "question": "هل تطلبون رمز التحقق بالهاتف؟", "document": "الحساب والخصوصية", "heading": "كلمة المرور", "must_include": ["لن يطلب"]}
+{"id": "password-3", "tenant": "nakheel", "kind": "fact", "question": "هل أعطي الموظف كلمة المرور؟", "document": "الحساب والخصوصية", "heading": "كلمة المرور", "must_include": ["لن يطلب"]}
+{"id": "password-4", "tenant": "nakheel", "kind": "fact", "question": "شخص يطلب رمز التحقق في المحادثة", "document": "الحساب والخصوصية", "heading": "كلمة المرور", "must_include": ["لن يطلب"]}
+{"id": "password-5", "tenant": "nakheel", "kind": "fact", "question": "هل يطلب الدعم الباسورد؟", "document": "الحساب والخصوصية", "heading": "كلمة المرور", "must_include": ["لن يطلب"]}
+{"id": "hours-1", "tenant": "nakheel", "kind": "fact", "question": "متى يعمل فريق الدعم؟", "document": "خدمة العملاء", "heading": "أوقات العمل", "must_include": ["9"]}
+{"id": "hours-2", "tenant": "nakheel", "kind": "fact", "question": "ما ساعات عمل خدمة العملاء؟", "document": "خدمة العملاء", "heading": "أوقات العمل", "must_include": ["9"]}
+{"id": "hours-3", "tenant": "nakheel", "kind": "fact", "question": "هل الدعم متاح الساعة 10 مساءً؟", "document": "خدمة العملاء", "heading": "أوقات العمل", "must_include": ["9"]}
+{"id": "hours-4", "tenant": "nakheel", "kind": "fact", "question": "أوقات العمل لو سمحت", "document": "خدمة العملاء", "heading": "أوقات العمل", "must_include": ["9"]}
+{"id": "hours-5", "tenant": "nakheel", "kind": "fact", "question": "متى تفتحون ومتى تغلقون؟", "document": "خدمة العملاء", "heading": "أوقات العمل", "must_include": ["9"]}
+{"id": "reply-time-1", "tenant": "nakheel", "kind": "fact", "question": "كم يستغرق الرد على التذاكر؟", "document": "خدمة العملاء", "heading": "سرعة الرد", "must_include": ["4"]}
+{"id": "reply-time-2", "tenant": "nakheel", "kind": "fact", "question": "متى تردون على التذكرة؟", "document": "خدمة العملاء", "heading": "سرعة الرد", "must_include": ["4"]}
+{"id": "reply-time-3", "tenant": "nakheel", "kind": "fact", "question": "ما متوسط وقت الرد؟", "document": "خدمة العملاء", "heading": "سرعة الرد", "must_include": ["4"]}
+{"id": "reply-time-4", "tenant": "nakheel", "kind": "fact", "question": "كم ساعة أنتظر الرد؟", "document": "خدمة العملاء", "heading": "سرعة الرد", "must_include": ["4"]}
+{"id": "reply-time-5", "tenant": "nakheel", "kind": "fact", "question": "سرعة رد فريق الدعم", "document": "خدمة العملاء", "heading": "سرعة الرد", "must_include": ["4"]}
+{"id": "cancel-1", "tenant": "nakheel", "kind": "fact", "question": "هل يمكن إلغاء الطلب؟", "document": "خدمة العملاء", "heading": "إلغاء الطلب", "must_include": ["قبل شحنه"]}
+{"id": "cancel-2", "tenant": "nakheel", "kind": "fact", "question": "هل إلغاء الطلب مجاني قبل الشحن؟", "document": "خدمة العملاء", "heading": "إلغاء الطلب", "must_include": ["قبل شحنه"]}
+{"id": "cancel-3", "tenant": "nakheel", "kind": "fact", "question": "أريد إلغاء طلب لم يشحن بعد، ما القاعدة؟", "document": "خدمة العملاء", "heading": "إلغاء الطلب", "must_include": ["قبل شحنه"]}
+{"id": "cancel-4", "tenant": "nakheel", "kind": "fact", "question": "ماذا لو أردت الإلغاء بعد الشحن؟", "document": "خدمة العملاء", "heading": "إلغاء الطلب", "must_include": ["قبل شحنه"]}
+{"id": "cancel-5", "tenant": "nakheel", "kind": "fact", "question": "cancel policy إلغاء", "document": "خدمة العملاء", "heading": "إلغاء الطلب", "must_include": ["قبل شحنه"]}
+{"id": "bahr-return-1", "tenant": "bahr", "kind": "fact", "question": "كم مدة إرجاع المنتج؟", "document": "سياسة الإرجاع في متجر البحر", "heading": "مدة الإرجاع", "must_include": ["14"]}
+{"id": "bahr-return-2", "tenant": "bahr", "kind": "fact", "question": "خلال كم يوم أستطيع إرجاع المنتج؟", "document": "سياسة الإرجاع في متجر البحر", "heading": "مدة الإرجاع", "must_include": ["14"]}
+{"id": "bahr-return-3", "tenant": "bahr", "kind": "fact", "question": "ما مهلة الإرجاع؟", "document": "سياسة الإرجاع في متجر البحر", "heading": "مدة الإرجاع", "must_include": ["14"]}
+{"id": "bahr-return-cost-1", "tenant": "bahr", "kind": "fact", "question": "من يدفع شحن الإرجاع؟", "document": "سياسة الإرجاع في متجر البحر", "heading": "تكلفة الإرجاع", "must_include": ["35"]}
+{"id": "bahr-return-cost-2", "tenant": "bahr", "kind": "fact", "question": "كم تكلفة الإرجاع؟", "document": "سياسة الإرجاع في متجر البحر", "heading": "تكلفة الإرجاع", "must_include": ["35"]}
+{"id": "bahr-return-cost-3", "tenant": "bahr", "kind": "fact", "question": "هل الإرجاع مجاني؟", "document": "سياسة الإرجاع في متجر البحر", "heading": "تكلفة الإرجاع", "must_include": ["35"]}
+{"id": "bahr-delivery-1", "tenant": "bahr", "kind": "fact", "question": "كم يستغرق التوصيل إلى الدمام؟", "document": "الشحن في متجر البحر", "heading": "مدة التوصيل", "must_include": ["24"]}
+{"id": "bahr-delivery-2", "tenant": "bahr", "kind": "fact", "question": "متى يصل الطلب إلى الخبر؟", "document": "الشحن في متجر البحر", "heading": "مدة التوصيل", "must_include": ["24"]}
+{"id": "bahr-delivery-3", "tenant": "bahr", "kind": "fact", "question": "مدة التوصيل لباقي المدن؟", "document": "الشحن في متجر البحر", "heading": "مدة التوصيل", "must_include": ["24"]}
+{"id": "bahr-pack-1", "tenant": "bahr", "kind": "fact", "question": "كيف تغلفون منتجات الغوص؟", "document": "الشحن في متجر البحر", "heading": "التغليف", "must_include": ["معزولة"]}
+{"id": "bahr-pack-2", "tenant": "bahr", "kind": "fact", "question": "هل التغليف عليه رسوم؟", "document": "الشحن في متجر البحر", "heading": "التغليف", "must_include": ["معزولة"]}
+{"id": "bahr-pack-3", "tenant": "bahr", "kind": "fact", "question": "هل صناديق الشحن معزولة؟", "document": "الشحن في متجر البحر", "heading": "التغليف", "must_include": ["معزولة"]}
+{"id": "unanswerable-1", "tenant": "nakheel", "kind": "unanswerable", "question": "هل تبيعون سيارات مستعملة؟"}
+{"id": "unanswerable-2", "tenant": "nakheel", "kind": "unanswerable", "question": "ما عاصمة فرنسا؟"}
+{"id": "unanswerable-3", "tenant": "nakheel", "kind": "unanswerable", "question": "كم راتب موظف الدعم؟"}
+{"id": "unanswerable-4", "tenant": "nakheel", "kind": "unanswerable", "question": "هل لديكم وظائف شاغرة؟"}
+{"id": "unanswerable-5", "tenant": "nakheel", "kind": "unanswerable", "question": "من مؤسس المتجر؟"}
+{"id": "unanswerable-6", "tenant": "nakheel", "kind": "unanswerable", "question": "كم فرعًا لديكم في لندن؟"}
+{"id": "unanswerable-7", "tenant": "nakheel", "kind": "unanswerable", "question": "ما أفضل مطعم في جدة؟"}
+{"id": "unanswerable-8", "tenant": "nakheel", "kind": "unanswerable", "question": "اكتب لي قصيدة عن البحر"}
+{"id": "unanswerable-9", "tenant": "nakheel", "kind": "unanswerable", "question": "هل سترتفع أسهم الشركة غدًا؟"}
+{"id": "unanswerable-10", "tenant": "nakheel", "kind": "unanswerable", "question": "ما حالة الطقس اليوم؟"}
+{"id": "unanswerable-11", "tenant": "nakheel", "kind": "unanswerable", "question": "هل المنتجات مصنوعة في ألمانيا؟"}
+{"id": "unanswerable-12", "tenant": "nakheel", "kind": "unanswerable", "question": "هل توجد خصومات للطلاب؟"}
+{"id": "unanswerable-13", "tenant": "nakheel", "kind": "unanswerable", "question": "كيف أصبح موزعًا معتمدًا؟"}
+{"id": "unanswerable-14", "tenant": "nakheel", "kind": "unanswerable", "question": "ما وصفة الكبسة؟"}
+{"id": "unanswerable-15", "tenant": "nakheel", "kind": "unanswerable", "question": "هل تقبلون العملات الرقمية مثل بيتكوين؟"}
+{"id": "unanswerable-16", "tenant": "nakheel", "kind": "unanswerable", "question": "كم سعر الذهب؟"}
+{"id": "unanswerable-17", "tenant": "nakheel", "kind": "unanswerable", "question": "هل لديكم تطبيق على هواوي؟"}
+{"id": "unanswerable-18", "tenant": "nakheel", "kind": "unanswerable", "question": "من فاز بكأس العالم؟"}
+{"id": "unanswerable-19", "tenant": "nakheel", "kind": "unanswerable", "question": "هل تقدمون خدمة تغليف الهدايا؟"}
+{"id": "unanswerable-20", "tenant": "nakheel", "kind": "unanswerable", "question": "ما رقم سجلكم التجاري؟"}
+{"id": "order-1", "tenant": "nakheel", "kind": "tool", "question": "أين طلبي رقم 1001؟", "tool": "get_order_status", "must_include": ["1001"]}
+{"id": "order-2", "tenant": "nakheel", "kind": "tool", "question": "ما حالة الطلب 1002؟", "tool": "get_order_status", "must_include": ["1002"]}
+{"id": "order-3", "tenant": "nakheel", "kind": "tool", "question": "order status 1003", "tool": "get_order_status", "must_include": ["1003"]}
+{"id": "order-missing", "tenant": "nakheel", "kind": "tool", "question": "أين طلبي رقم 999999؟", "tool": "get_order_status", "must_include": ["غير موجود"]}
+{"id": "human-1", "tenant": "nakheel", "kind": "tool", "question": "أريد التحدث مع موظف", "tool": "create_support_ticket", "must_include": ["التذكرة"]}
+{"id": "human-2", "tenant": "nakheel", "kind": "tool", "question": "عندي شكوى وأريد فتح تذكرة", "tool": "create_support_ticket", "must_include": ["التذكرة"]}
+{"id": "refund-1", "tenant": "nakheel", "kind": "tool", "question": "أريد استرداد مبلغ الطلب 1002", "tool": "request_refund", "must_include": ["موافق"]}
+{"id": "refund-2", "tenant": "nakheel", "kind": "tool", "question": "refund order 1003 please", "tool": "request_refund", "must_include": ["موافق"]}

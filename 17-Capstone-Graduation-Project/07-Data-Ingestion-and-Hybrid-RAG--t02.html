@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html data-palette="amber" data-theme="dark" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>دمج RRF وإعادة الترتيب في Python Worker · Python Ingestion Worker &amp; Hybrid RAG — Capstone — AI Software Engineer Encyclopedia</title>
+<meta content="نبني عامل Python لمعالجة ملفات السياسات والكتالوج بـ Chunking مؤرَّخ الإصدار، ثم استرجاع هجين (BM25 + pgvector + RRF + Reranker) مع عزل ACL صارم قبل الترتيب." name="description"/>
+<meta content="#13191F" name="theme-color"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<script>(function(){try{var d=document.documentElement,g=function(k){return localStorage.getItem(k)};d.setAttribute('data-theme',g('enc-theme')||'dark');d.setAttribute('data-palette',g('enc-palette')||'amber');var f=g('enc-fs');if(f)d.setAttribute('data-fs',f);var w=g('enc-width');if(w)d.setAttribute('data-width',w)}catch(e){}})()</script>
+<script defer="" src="../assets/js/nav-data.js"></script>
+<script defer="" src="../assets/js/app.js"></script>
+<link href="../assets/katex/katex.min.css" rel="stylesheet"/>
+<script defer="" src="../assets/katex/katex.min.js"></script>
+<script defer="" src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer="" src="../assets/js/katex-init.js"></script>
+</head><body data-lesson="17-Capstone-Graduation-Project/07-Data-Ingestion-and-Hybrid-RAG.html" data-page="17-Capstone-Graduation-Project/07-Data-Ingestion-and-Hybrid-RAG--t02.html" data-root="../"><a class="skip" href="#main">تخطَّ إلى المحتوى</a><div aria-hidden="true" class="readbar"><i></i></div><header class="topbar"><button aria-controls="sidebar" aria-expanded="false" aria-label="افتح فهرس المنهج" class="iconbtn" id="navBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><a aria-label="AI Software Engineer Encyclopedia — الرئيسية" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark">AI</span><span class="brand-text">Software Engineer <small>Encyclopedia</small></span></a><nav aria-label="مسار الصفحة" class="crumbs"><a href="../index.html">الرئيسية</a> <span aria-hidden="true" class="sep">/</span> <a href="index.html">17 · Capstone</a> <span aria-hidden="true" class="sep">/</span> <a class="ltr" href="07-Data-Ingestion-and-Hybrid-RAG.html">Python Ingestion Worker &amp; Hybrid RAG</a> <span aria-hidden="true" class="sep">/</span> <span class="ltr">Topic 2</span></nav><div class="top-actions"><button aria-haspopup="dialog" aria-label="ابحث في الموسوعة" class="searchbtn" id="searchBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>ابحث في الموسوعة…</span><kbd>Ctrl K</kbd></button><a aria-label="التقدّم الكلي" class="chip" href="../index.html" id="progressChip" title="التقدّم الكلي">0%</a><button aria-expanded="false" aria-haspopup="dialog" aria-label="إعدادات القراءة" class="iconbtn" id="settingsBtn" type="button"><span aria-hidden="true" class="aa">Aa</span></button><button aria-label="بدّل بين الوضع الداكن والفاتح" class="iconbtn" id="themeBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16"></path><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"></path></svg></button></div></header><aside aria-label="فهرس المنهج" class="sidebar" id="sidebar"><div class="side-inner" id="sideNav"><noscript><p><a href="../index.html">فهرس الموسوعة</a></p></noscript></div></aside><div class="scrim" hidden="" id="scrim"></div><div class="page"><div class="container"><main data-bidi="1" id="main" tabindex="-1"><header class="lesson-head topic-head"><div class="kicker"><bdi class="enc-inline-ltr bd-one" dir="ltr">Domain 17</bdi> · <bdi class="enc-inline-ltr bd-one" dir="ltr">Phase 07</bdi> · <bdi class="enc-inline-ltr" dir="ltr">Domains 11, 13</bdi></div><h1 dir="auto">دمج RRF وإعادة الترتيب في Python Worker</h1><p class="sub"><a href="07-Data-Ingestion-and-Hybrid-RAG.html">معالجة المستندات ومحرك Hybrid RAG بضوابط ACL</a></p><ul aria-label="معلومات الموضوع" class="meta-row"><li>الموضوع <bdi class="enc-inline-ltr bd-one" dir="ltr">2 / 4</bdi></li><li><bdi class="enc-inline-ltr bd-one" dir="ltr">~11</bdi> دقيقة قراءة</li><li><b>1</b> قسم</li></ul></header><nav aria-label="تنقل موضوعات الدرس" class="topic-bar"><a class="tb-home" href="07-Data-Ingestion-and-Hybrid-RAG.html">↩ نظرة عامة على الدرس</a><span class="tb-pos">موضوع <b>2</b> من <b>4</b></span><span class="tb-meter"><i style="width:50%"></i></span><span class="tb-chips"><a href="07-Data-Ingestion-and-Hybrid-RAG--t01.html" title="تصميم Ingestion مؤرَّخ واسترجاع هجين مقاوم للهلوسة">01</a><a href="07-Data-Ingestion-and-Hybrid-RAG--t02.html" aria-current="page" title="دمج RRF وإعادة الترتيب في Python Worker">02</a><a href="07-Data-Ingestion-and-Hybrid-RAG--t03.html" title="الأخطاء الشائعة وبوابة القبول">03</a><a href="07-Data-Ingestion-and-Hybrid-RAG--t04.html" title="اختبر نفسك وبوابة القبول والمراجع">04</a></span></nav><div class="lesson-grid"><article class="prose"><section class="section k-practical" id="rrf-code"><div class="section-head"><div class="secnum"><bdi class="enc-inline-ltr bd-one" dir="ltr">02</bdi></div><div><h2>دمج RRF وإعادة الترتيب في Python Worker</h2></div><span class="kind"><bdi class="enc-inline-ltr bd-one" dir="ltr">Implementation</bdi></span></div><p class="intro">أربعة ملفات <bdi class="enc-inline-ltr bd-one" dir="ltr">Python</bdi> وملف <bdi class="enc-inline-ltr bd-one" dir="ltr">C</bdi># واحد. نمشي مع مستند واحد حتى يصبح إجابة.</p><ol class="enc-way way-row"><li><b class="way-t">يأخذ من</b><span class="way-d">رسالة <code dir="ltr">document.uploaded</code> من الصندوق</span><a class="way-go" href="03-Database-Caching-and-Outbox.html">الدرس <bdi class="enc-inline-ltr bd-one" dir="ltr">03</bdi></a></li><li><b class="way-t">يحدث هنا</b><span class="way-d">مستند يصبح مقاطع، وسؤال يصبح أفضل أربعة منها</span></li><li><b class="way-t">يسلّم إلى</b><span class="way-d">الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">prompt</bdi> الذي يذهب إلى النموذج</span><a class="way-go" href="08-LLM-Core-Prompts-and-Serving.html">الدرس <bdi class="enc-inline-ltr bd-one" dir="ltr">08</bdi></a></li></ol><h3>الخطوة 1: كلمة واحدة بأشكال كثيرة</h3><p>العربية تكتب نفس الكلمة بطرق مختلفة: «الإرجاع» و«الارجاع» و«وإرجاعها». الحاسوب يراها ثلاث كلمات. نوحدها قبل أي بحث.</p><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle"><code dir="ltr">src/ai-worker/worker/text.py</code> — من جملة إلى كلمات لها معنى</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">def normalize(text: str) -&gt; str:
+    return _MARKS.sub("", text.lower()).translate(_LETTERS)
+
+
+def _light_stem(word: str) -&gt; str:
+    """Remove the small pieces Arabic glues to a word: وال، بال، ال … and ـها، ـين."""
+    for prefix in ("وال", "بال", "فال", "كال", "لل", "ال"):
+        if word.startswith(prefix) and len(word) - len(prefix) &gt;= 3:
+            word = word[len(prefix):]
+            break
+    for suffix in ("كم", "ها", "هم", "نا", "ين", "ون", "ات", "ي"):
+        if word.endswith(suffix) and len(word) - len(suffix) &gt;= 3:
+            return word[: -len(suffix)]
+    return word
+
+
+def terms(text: str) -&gt; list[str]:
+    """The words that carry meaning, in one common form."""
+    found = []
+    for word in _WORD.findall(normalize(text)):
+        if word in STOP_WORDS:
+            continue
+        stem = _light_stem(word)
+        found.append(_SAME.get(word, _SAME.get(stem, stem)))
+    return found</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">normalize</code> تحذف التشكيل، وتجعل <code dir="ltr">أ</code> و<code dir="ltr">إ</code> و<code dir="ltr">آ</code> كلها <code dir="ltr">ا</code>، و<code dir="ltr">ة</code> تصبح <code dir="ltr">ه</code>. ونفس العمل بالضبط موجود في <bdi class="enc-inline-ltr bd-one" dir="ltr">SQL</bdi> باسم <code dir="ltr">normalize_text</code>. لو اختلف الاثنان فلن يجد البحث شيئًا.</li><li><code dir="ltr">_light_stem</code> تزيل القطع الملتصقة: «وال» و«بال» و«ال» من الأول، و«ها» و«ين» و«ات» من الآخر.</li><li><code dir="ltr">len(word) - len(prefix) &gt;= 3</code> شرط أمان: لا نقطع إذا بقي أقل من ثلاثة حروف. بدونه «الم» تصبح «م».</li><li><code dir="ltr">STOP_WORDS</code> كلمات لا تساعد البحث: من، في، على، هل، كم. نتخطاها.</li><li><code dir="ltr">_SAME.get(word, _SAME.get(stem, stem))</code> نبحث في قائمة المرادفات بالكلمة، ثم بجذعها، وإلا نستخدم الجذع نفسه.</li></ol></div><p>جرّبنا جملتين من عالمين مختلفين، العميل والسياسة، ثم أعطينا مقطعين لإعادة الترتيب:</p><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle">التجربة</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">print(terms("هل يمكن ترجيع المنتج؟"))
+print(terms("يمكن للعميل إرجاع المنتج خلال 30 يومًا"))
+print(rerank("كم مدة إرجاع المنتج؟", PASSAGES))
+print(rerank("ما عاصمة فرنسا؟", PASSAGES))</code></pre></div><div class="codebox output"><div class="codehead"><span class="lang">النتيجة</span></div><pre dir="ltr" tabindex="0"><code>['ارجاع', 'منتج']
+['عميل', 'ارجاع', 'منتج', '30', 'يوما']
+[0.2641, 0.908]
+[0.0, 0.0]</code></pre></div><p>السطر الأول: العميل كتب «ترجيع» فأصبحت «ارجاع»، وهي نفس كلمة السياسة في السطر الثاني. والسطر الثالث: مقطع الشحن أخذ 0.26 ومقطع الإرجاع 0.91. والأخير: سؤال عن فرنسا أخذ صفرًا مع الاثنين، فسيقول المساعد إنه لا يعرف.</p><h3>الخطوة 2: قطّع عند العناوين</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle"><code dir="ltr">src/ai-worker/worker/chunking.py</code> — كل عنوان مقطع</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">def split_document(title: str, body: str) -&gt; list[Chunk]:
+    chunks: list[Chunk] = []
+    heading, lines = title, []
+
+    def close() -&gt; None:
+        text = " ".join(" ".join(lines).split())
+        if text:
+            chunks.extend(Chunk(heading, part) for part in _split_long(text))
+
+    for line in body.splitlines():
+        if line.startswith("#"):
+            close()
+            heading, lines = line.lstrip("# ").strip() or title, []
+        else:
+            lines.append(line)
+    close()
+    return chunks</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">heading, lines = title, []</code> نبدأ بعنوان المستند وصفحة فارغة.</li><li>نمر على السطور: إذا بدأ السطر بـ <code dir="ltr">#</code> فهو عنوان جديد. نغلق المقطع السابق ونبدأ آخر. وإلا نضيف السطر إلى الصفحة.</li><li><code dir="ltr">close()</code> <bdi class="enc-inline-ltr bd-one" dir="ltr">function</bdi> صغيرة داخل الكبيرة. تجمع السطور في نص واحد، وتزيل المسافات الزائدة، وتحفظ المقطع.</li><li><code dir="ltr">close()</code> مرة أخيرة بعد الحلقة، وإلا ضاع آخر قسم. خطأ مشهور في كل حلقة تجمع أشياء.</li><li>لماذا العناوين؟ كثيرون يقطعون كل 500 حرف. فينتهي مقطع بجملة «ولا يُقبل الإرجاع إلا»، ويبدأ التالي بـ «إذا كانت العلبة مغلقة». كل نصف وحده يكذب.</li><li>الأقسام الأطول من 900 حرف تُقطع بين الجمل في <code dir="ltr">_split_long</code>، وكل جزء يعيد آخر جملة من السابق حتى لا يضيع السياق.</li></ol></div><h3>الخطوة 3: نص يصبح أرقامًا</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle"><code dir="ltr">src/ai-worker/worker/embedding.py</code> — القطع التي نعدّها</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">def _pieces(text: str) -&gt; list[tuple[str, float]]:
+    """Whole words count most. Three-letter pieces catch different forms of the same word."""
+    pieces: list[tuple[str, float]] = []
+    for term in terms(text):
+        pieces.append((term, 1.0))
+        padded = f"&lt;{term}&gt;"
+        grams = {padded[i : i + 3] for i in range(len(padded) - 2)}
+        pieces += [(gram, 0.6 / len(grams)) for gram in grams]
+    return pieces</code></pre></div><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle"><code dir="ltr">src/ai-worker/worker/embedding.py</code> — المتجه</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">def embed_local(texts: list[str]) -&gt; np.ndarray:
+    vectors = np.zeros((len(texts), DIMENSIONS), dtype=np.float32)
+    for row, text in enumerate(texts):
+        for piece, weight in _pieces(text):
+            slot, sign = _slot(piece)
+            vectors[row, slot] += sign * weight
+        length = np.linalg.norm(vectors[row])
+        if length == 0:  # nothing useful in the text: pgvector cannot compare an all-zero vector
+            vectors[row, 0] = length = 1.0
+        vectors[row] /= length
+    return vectors</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">_pieces</code> تعطي كل كلمة وزن 1، ثم تقطعها إلى ثلاثيات حروف بوزن أصغر. «ارجاع» و«ارجاعه» تختلفان ككلمتين، لكن معظم ثلاثياتهما مشتركة.</li><li><code dir="ltr">np.zeros((عدد النصوص, 384))</code> جدول كله أصفار: صف لكل نص، و384 عمودًا.</li><li><code dir="ltr">_slot(piece)</code> تعطي كل قطعة رقم عمود ثابتًا وإشارة + أو −. نفس القطعة تذهب دائمًا إلى نفس العمود، اليوم وغدًا وبعد إعادة التشغيل.</li><li>نضيف الوزن في هذا العمود. نصان فيهما نفس القطع سيملآن نفس الأعمدة.</li><li><code dir="ltr">np.linalg.norm</code> طول المتجه. نقسم عليه فتصبح كل المتجهات بطول 1. بدون هذا يفوز المقطع الطويل دائمًا لأنه أطول، لا لأنه أقرب.</li><li><code dir="ltr">if length == 0</code> نص بلا أي كلمة مفيدة. نضع رقمًا واحدًا بدل القسمة على صفر.</li></ol></div><h3>الخطوة 4: فهرسة يمكن تكرارها بأمان</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle"><code dir="ltr">src/ai-worker/worker/ingest.py</code> — مستند إلى مقاطع في القاعدة</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">async def index_document(connection: AsyncConnection, embedder: Embedder, tenant_id: uuid.UUID, document_id: str) -&gt; int:
+    """Replaces all chunks of one document. Running it twice gives the same result, so a repeated event is harmless."""
+    async with connection.transaction():
+        await connection.execute("SELECT set_config('app.tenant_id', %s, true)", (str(tenant_id),))
+        row = await (await connection.execute("SELECT title, body FROM documents WHERE id = %s", (document_id,))).fetchone()
+        if row is None:
+            return 0  # deleted while it was waiting in the queue
+        title, body = row
+        chunks = split_document(title, body)
+        # The title and heading go into the vector too: "30 days" alone does not say 30 days of what.
+        vectors = await embedder.embed([f"{title}\n{c.heading}\n{c.content}" for c in chunks])
+        await connection.execute("DELETE FROM chunks WHERE document_id = %s", (document_id,))
+        async with connection.cursor() as cursor:
+            await cursor.executemany(
+                """INSERT INTO chunks (id, tenant_id, document_id, ordinal, heading, content, model, embedding)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s::vector)""",
+                [
+                    (uuid.uuid4(), tenant_id, document_id, i, c.heading, c.content, embedder.model, str(v.tolist()))
+                    for i, (c, v) in enumerate(zip(chunks, vectors))
+                ],
+            )
+        await connection.execute(
+            "UPDATE documents SET status = 'indexed', error = NULL, indexed_at = now() WHERE id = %s", (document_id,)
+        )
+        return len(chunks)</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">set_config('app.tenant_id', ...)</code> نفس قاعدة العزل من الدرس 03. خدمة <bdi class="enc-inline-ltr bd-one" dir="ltr">Python</bdi> أيضًا لا ترى إلا محلًا واحدًا في كل مرة.</li><li><code dir="ltr">if row is None: return 0</code> ربما حذف المدير المستند وهو في الانتظار. هذا طبيعي، وليس خطأ.</li><li><code dir="ltr">f"{title}\n{c.heading}\n{c.content}"</code> نضيف العنوان إلى النص قبل تحويله. مقطع يقول «30 يومًا» وحده لا يقول 30 يومًا لماذا.</li><li><code dir="ltr">DELETE</code> ثم <code dir="ltr">INSERT</code> داخل <bdi class="enc-inline-ltr bd-one" dir="ltr">transaction</bdi> واحدة. الباحث يرى النسخة القديمة كاملة أو الجديدة كاملة، ولا يرى مستندًا فارغًا في المنتصف.</li><li>الرسالة قد تصل مرتين كما عرفنا. هنا لا يضر: التشغيل الثاني يحذف ويضيف نفس الشيء.</li><li><code dir="ltr">embedder.model</code> نحفظ اسم النموذج مع كل مقطع. أرقام نموذجين مختلفين لا تُقارن، وهذا العمود يخبرك إن بقي مقطع بالنموذج القديم.</li></ol></div><h3>الخطوة 5: بحثان في أمر واحد</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">csharp</bdi></span><span class="ctitle"><code dir="ltr">src/ShopCore.Infrastructure/Data/Knowledge.cs</code> — البحث الهجين</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-csharp">    // Row security filters after the index scan, so ask HNSW to keep looking until it has enough rows of this tenant.
+    await db.Database.ExecuteSqlAsync($"SET LOCAL hnsw.iterative_scan = 'strict_order'", ct);
+    // Two searches, one list. Meaning finds "رجّع" for "إرجاع"; words find exact codes and names.
+    // RRF adds 1/(60+rank), so a passage that is good in both lists wins without comparing unlike scores.
+    return await db.Database.SqlQuery&lt;Candidate&gt;($"""
+        WITH q AS (
+            SELECT {vector}::vector AS embedding,
+                   replace(plainto_tsquery('simple', normalize_text({query}))::text, '&amp;', '|')::tsquery AS words
+        ), by_meaning AS (
+            SELECT c.id, row_number() OVER (ORDER BY c.embedding &lt;=&gt; q.embedding) AS rank
+            FROM chunks c, q ORDER BY c.embedding &lt;=&gt; q.embedding LIMIT {CandidatesPerSearch}
+        ), by_words AS (
+            SELECT c.id, row_number() OVER (ORDER BY ts_rank_cd(c.tsv, q.words) DESC) AS rank
+            FROM chunks c, q WHERE c.tsv @@ q.words
+            ORDER BY ts_rank_cd(c.tsv, q.words) DESC LIMIT {CandidatesPerSearch}
+        ), fused AS (
+            SELECT id, sum(1.0 / (60 + rank)) AS rrf
+            FROM (SELECT * FROM by_meaning UNION ALL SELECT * FROM by_words) both_lists GROUP BY id
+        )
+        SELECT c.id AS chunk_id, c.document_id, d.title, c.heading, c.content, f.rrf::float8 AS rrf
+        FROM fused f JOIN chunks c ON c.id = f.id
+        JOIN documents d ON d.id = c.document_id
+        ORDER BY f.rrf DESC LIMIT {CandidatesPerSearch}
+        """).ToListAsync(ct);
+}, ct);</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">WITH q AS (...)</code> نجهز السؤال بشكلين: متجه، وكلمات موحدة بينها «أو».</li><li><code dir="ltr">by_meaning</code> أقرب 20 مقطعًا. العلامة <code dir="ltr">&lt;=&gt;</code> في <bdi class="enc-inline-ltr bd-one" dir="ltr">pgvector</bdi> معناها «المسافة بين متجهين»، والأصغر أقرب.</li><li><code dir="ltr">by_words</code> أفضل 20 مقطعًا فيها نفس الكلمات. العلامة <code dir="ltr">@@</code> معناها «هل يطابق؟».</li><li><code dir="ltr">row_number()</code> ترقّم كل قائمة: الأول 1، والثاني 2. نحتاج إلى <strong>الترتيب</strong> لا الدرجة.</li><li><code dir="ltr">1.0 / (60 + rank)</code> هذه هي <bdi class="enc-inline-ltr bd-one" dir="ltr">RRF</bdi>. مسافة المتجه ودرجة الكلمات مقياسان مختلفان، مثل الكيلومتر والكيلوجرام، فلا يُجمعان. لكن الترتيب يُجمع. مقطع أول في القائمتين يأخذ <code dir="ltr">1/61 + 1/61</code>.</li><li>انظر جيدًا: <strong>لا يوجد شرط محل في هذا الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">SQL</bdi></strong>. العزل يضيفه وحده. ولهذا يستحيل أن ينساه أحد.</li><li><code dir="ltr">hnsw.iterative_scan</code> تفصيلة خطيرة: الفهرس يجد أقرب المقاطع من كل المحلات، ثم يحذف العزل ما ليس لك. قد يبقى مقطع واحد أو لا شيء. هذا الإعداد يقول للفهرس: استمر في البحث حتى تجد ما يكفي من هذا المحل.</li></ol></div><h3>الخطوة 6: القراءة الثانية</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">python</bdi></span><span class="ctitle"><code dir="ltr">src/ai-worker/worker/rerank.py</code> — درجة من 0 إلى 1</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-python">def rerank(query: str, passages: list[str]) -&gt; list[float]:
+    """How much of the question does this passage cover? Rare words count more than common ones."""
+    wanted = list(dict.fromkeys(terms(query)))
+    if not wanted:
+        return [0.0] * len(passages)
+    documents = [set(terms(p)) for p in passages]
+    match = [[max((_similar(q, t) for t in doc), default=0.0) for q in wanted] for doc in documents]
+
+    count = len(passages)
+    weights = []
+    for i in range(len(wanted)):
+        # A word that no passage contains is as rare as a word that one passage contains, not rarer.
+        seen_in = max(1, sum(1 for row in match if row[i] &gt; 0))
+        weights.append(math.log(1 + (count + 1) / (seen_in + 0.5)))
+    total = sum(weights)
+
+    scores = []
+    for passage, row in zip(passages, match):
+        coverage = sum(w * m for w, m in zip(weights, row)) / total
+        # The first two lines are the title and the heading: a match there says what the passage is about.
+        header = set(terms(" ".join(passage.split("\n")[:2])))
+        in_header = sum(w for w, q in zip(weights, wanted) if any(_similar(q, t) for t in header)) / total
+        scores.append(round(0.75 * coverage + 0.25 * in_header, 4))
+    return scores</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">wanted</code> كلمات السؤال المهمة بلا تكرار. إذا لم توجد كلمة واحدة نعيد أصفارًا.</li><li><code dir="ltr">match</code> جدول: لكل مقطع ولكل كلمة، ما أفضل تشابه؟ من 0 إلى 1.</li><li><code dir="ltr">weights</code> الكلمة النادرة أهم. إذا سألت عن «ضمان السماعة» وكل المقاطع فيها «منتج»، فوجود «منتج» لا يخبرنا بشيء، ووجود «ضمان» يخبرنا بالكثير.</li><li><code dir="ltr">max(1, ...)</code> هذا السطر أُضيف بعد أن كشف التقييم خطأ. كانت الكلمة غير الموجودة في أي مقطع تأخذ وزنًا أكبر من اللازم، فتُسقط مقاطع صحيحة تحت الحد. ستقرأ القصة كاملة في الدرس 10.</li><li><code dir="ltr">coverage</code> كم غطى المقطع من وزن السؤال. و<code dir="ltr">in_header</code> هل الكلمات في العنوان نفسه؟</li><li>الدرجة 75% من الأولى و25% من الثانية. مقطع عنوانه «مدة الإرجاع» أقرب من مقطع ذكر الكلمة عابرًا.</li></ol></div><div class="callout green"><h4>ماذا سلّمنا الآن، ولمن؟</h4><p><code dir="ltr">SearchAsync</code> تعطي أفضل المقاطع ودرجة كل واحد. الدرس 08 يضعها أمام النموذج، والدرس 10 يقيس: 140 من 147 سؤالًا وصل فيها المصدر الصحيح.</p></div></section><nav aria-label="التنقل بين موضوعات الدرس" class="pager topic-pager"><a class="pv" href="07-Data-Ingestion-and-Hybrid-RAG--t01.html" rel="prev"><small>الموضوع السابق</small><span class="ttl">تصميم Ingestion مؤرَّخ واسترجاع هجين مقاوم للهلوسة</span></a><a class="nx" href="07-Data-Ingestion-and-Hybrid-RAG--t03.html" rel="next"><small>الموضوع التالي</small><span class="ttl">الأخطاء الشائعة وبوابة القبول</span></a></nav></article><details class="toc" open=""><summary>محتويات الموضوع</summary><nav aria-label="محتويات الموضوع"><a href="#rrf-code"><span class="n"><bdi class="enc-inline-ltr bd-one" dir="ltr">02</bdi></span><span>دمج RRF وإعادة الترتيب في Python Worker</span></a></nav></details></div><script class="enc-topic-data" type="application/json">{"t": ["07-Data-Ingestion-and-Hybrid-RAG--t01.html", "07-Data-Ingestion-and-Hybrid-RAG--t02.html", "07-Data-Ingestion-and-Hybrid-RAG--t03.html", "07-Data-Ingestion-and-Hybrid-RAG--t04.html"], "ids": ["rrf-code"], "m": {"rrf-code": 1}}</script></main><footer class="footer"><span class="ltr">AI Software Engineer Encyclopedia · V10 · Timber edition</span><span><a href="../index.html">الرئيسية</a></span></footer></div></div></body></html>

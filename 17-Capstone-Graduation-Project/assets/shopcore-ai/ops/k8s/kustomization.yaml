@@ -1,0 +1,11 @@
+# kubectl apply -k ops/k8s
+# PostgreSQL and Redis are expected to be managed services: their addresses are in the secret "shopcore".
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shopcore
+resources: [namespace.yaml, migrate.yaml, ai-worker.yaml, api.yaml, web.yaml, network.yaml]
+images:   # CI replaces these tags with the commit id, so we always know which code is running
+  - { name: shopcore-migrate, newName: ghcr.io/example/shopcore-migrate, newTag: "0.0.0" }
+  - { name: shopcore-ai-worker, newName: ghcr.io/example/shopcore-ai-worker, newTag: "0.0.0" }
+  - { name: shopcore-api, newName: ghcr.io/example/shopcore-api, newTag: "0.0.0" }
+  - { name: shopcore-web, newName: ghcr.io/example/shopcore-web, newTag: "0.0.0" }

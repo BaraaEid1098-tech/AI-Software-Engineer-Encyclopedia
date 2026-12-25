@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html data-palette="amber" data-theme="dark" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>خدمة Angular SSE مع Signals وإلغاء التوليد عبر AbortController · Angular Signals, SSE Chat UI &amp; Core Web Vitals — Capstone — AI Software Engineer Encyclopedia</title>
+<meta content="نبني واجهة ShopCore AI باستخدام Angular الحديث (Signals + RxJS) وعقود TypeScript مولَّدة من OpenAPI، ودعم RTL/LTR، وبث SSE مع الاستشهادات وزر إيقاف التوليد." name="description"/>
+<meta content="#13191F" name="theme-color"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<script>(function(){try{var d=document.documentElement,g=function(k){return localStorage.getItem(k)};d.setAttribute('data-theme',g('enc-theme')||'dark');d.setAttribute('data-palette',g('enc-palette')||'amber');var f=g('enc-fs');if(f)d.setAttribute('data-fs',f);var w=g('enc-width');if(w)d.setAttribute('data-width',w)}catch(e){}})()</script>
+<script defer="" src="../assets/js/nav-data.js"></script>
+<script defer="" src="../assets/js/app.js"></script>
+<link href="../assets/katex/katex.min.css" rel="stylesheet"/>
+<script defer="" src="../assets/katex/katex.min.js"></script>
+<script defer="" src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer="" src="../assets/js/katex-init.js"></script>
+</head><body data-lesson="17-Capstone-Graduation-Project/06-Angular-Production-Frontend.html" data-page="17-Capstone-Graduation-Project/06-Angular-Production-Frontend--t02.html" data-root="../"><a class="skip" href="#main">تخطَّ إلى المحتوى</a><div aria-hidden="true" class="readbar"><i></i></div><header class="topbar"><button aria-controls="sidebar" aria-expanded="false" aria-label="افتح فهرس المنهج" class="iconbtn" id="navBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><a aria-label="AI Software Engineer Encyclopedia — الرئيسية" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark">AI</span><span class="brand-text">Software Engineer <small>Encyclopedia</small></span></a><nav aria-label="مسار الصفحة" class="crumbs"><a href="../index.html">الرئيسية</a> <span aria-hidden="true" class="sep">/</span> <a href="index.html">17 · Capstone</a> <span aria-hidden="true" class="sep">/</span> <a class="ltr" href="06-Angular-Production-Frontend.html">Angular Signals, SSE Chat UI &amp; Core Web Vitals</a> <span aria-hidden="true" class="sep">/</span> <span class="ltr">Topic 2</span></nav><div class="top-actions"><button aria-haspopup="dialog" aria-label="ابحث في الموسوعة" class="searchbtn" id="searchBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>ابحث في الموسوعة…</span><kbd>Ctrl K</kbd></button><a aria-label="التقدّم الكلي" class="chip" href="../index.html" id="progressChip" title="التقدّم الكلي">0%</a><button aria-expanded="false" aria-haspopup="dialog" aria-label="إعدادات القراءة" class="iconbtn" id="settingsBtn" type="button"><span aria-hidden="true" class="aa">Aa</span></button><button aria-label="بدّل بين الوضع الداكن والفاتح" class="iconbtn" id="themeBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16"></path><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"></path></svg></button></div></header><aside aria-label="فهرس المنهج" class="sidebar" id="sidebar"><div class="side-inner" id="sideNav"><noscript><p><a href="../index.html">فهرس الموسوعة</a></p></noscript></div></aside><div class="scrim" hidden="" id="scrim"></div><div class="page"><div class="container"><main data-bidi="1" id="main" tabindex="-1"><header class="lesson-head topic-head"><div class="kicker"><bdi class="enc-inline-ltr bd-one" dir="ltr">Domain 17</bdi> · <bdi class="enc-inline-ltr bd-one" dir="ltr">Phase 06</bdi> · <bdi class="enc-inline-ltr" dir="ltr">Domain 15</bdi></div><h1 dir="auto">خدمة Angular SSE مع Signals وإلغاء التوليد عبر AbortController</h1><p class="sub"><a href="06-Angular-Production-Frontend.html">واجهة Angular الإنتاجية وبث المحادثة والوصولية</a></p><ul aria-label="معلومات الموضوع" class="meta-row"><li>الموضوع <bdi class="enc-inline-ltr bd-one" dir="ltr">2 / 4</bdi></li><li><bdi class="enc-inline-ltr bd-one" dir="ltr">~11</bdi> دقيقة قراءة</li><li><b>1</b> قسم</li></ul></header><nav aria-label="تنقل موضوعات الدرس" class="topic-bar"><a class="tb-home" href="06-Angular-Production-Frontend.html">↩ نظرة عامة على الدرس</a><span class="tb-pos">موضوع <b>2</b> من <b>4</b></span><span class="tb-meter"><i style="width:50%"></i></span><span class="tb-chips"><a href="06-Angular-Production-Frontend--t01.html" title="حالة الواجهة بـ Signals وتجربة streaming احترافية">01</a><a href="06-Angular-Production-Frontend--t02.html" aria-current="page" title="خدمة Angular SSE مع Signals وإلغاء التوليد عبر AbortController">02</a><a href="06-Angular-Production-Frontend--t03.html" title="الأخطاء الشائعة وبوابة القبول">03</a><a href="06-Angular-Production-Frontend--t04.html" title="اختبر نفسك وبوابة القبول والمراجع">04</a></span></nav><div class="lesson-grid"><article class="prose"><section class="section k-practical" id="angular-sse"><div class="section-head"><div class="secnum"><bdi class="enc-inline-ltr bd-one" dir="ltr">02</bdi></div><div><h2>خدمة Angular SSE مع Signals وإلغاء التوليد عبر AbortController</h2></div><span class="kind"><bdi class="enc-inline-ltr bd-one" dir="ltr">Implementation</bdi></span></div><p class="intro">نبني من الأسفل: قارئ البث، ثم صاحب المحادثة، ثم الدخول، ثم السلة، ثم الشاشة نفسها.</p><ol class="enc-way way-row"><li><b class="way-t">يأخذ من</b><span class="way-d">البث الذي يرسله <code dir="ltr">POST /api/v1/ai/ask</code></span><a class="way-go" href="04-Backend-API-and-Realtime.html">الدرس <bdi class="enc-inline-ltr bd-one" dir="ltr">04</bdi></a></li><li><b class="way-t">يحدث هنا</b><span class="way-d">قطع نص تتحول إلى رسالة تنمو على الشاشة</span></li><li><b class="way-t">يسلّم إلى</b><span class="way-d">عميل يرى إجابة ومصدرها، وزر يوقفها</span><a class="way-go" href="07-Data-Ingestion-and-Hybrid-RAG.html">الدرس <bdi class="enc-inline-ltr bd-one" dir="ltr">07</bdi></a></li></ol><h3>الخطوة 1: من قطع نص إلى أحداث</h3><p>الشبكة تقطع حيث تشاء. قد يصل نصف الحدث الآن ونصفه بعد لحظة.</p><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/core/sse.ts</code> — قارئ البث</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">export function createEventParser(): (piece: string) =&gt; ServerEvent[] {
+  let rest = '';
+  return (piece) =&gt; {
+    rest += piece;
+    const blocks = rest.split('\n\n');
+    rest = blocks.pop() ?? '';
+    return blocks.map((block) =&gt; {
+      const event: ServerEvent = { name: 'message', data: null };
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event: ')) event.name = line.slice(7);
+        if (line.startsWith('data: ')) event.data = JSON.parse(line.slice(6));
+      }
+      return event;</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">createEventParser()</code> لا تقرأ شيئًا بنفسها. تصنع <bdi class="enc-inline-ltr bd-one" dir="ltr">function</bdi> جديدة وتعيدها، ومعها ذاكرة خاصة اسمها <code dir="ltr">rest</code>.</li><li><code dir="ltr">rest += piece</code> نضيف القطعة الجديدة إلى ما بقي من السابقة.</li><li><code dir="ltr">rest.split('\n\n')</code> نقطع عند السطر الفارغ، لأنه علامة نهاية الحدث كما كتبناها في الدرس 04.</li><li><code dir="ltr">blocks.pop()</code> نأخذ آخر جزء. إما أن يكون فارغًا، أو حدثًا لم يكتمل. في الحالتين نحفظه في <code dir="ltr">rest</code> وننتظر.</li><li><code dir="ltr">?? ''</code> إذا لم يوجد شيء فاستخدم نصًا فارغًا.</li><li>الحلقة الداخلية: سطر يبدأ بـ <code dir="ltr">event: </code> هو الاسم، وسطر يبدأ بـ <code dir="ltr">data: </code> هو المحتوى. و<code dir="ltr">slice(7)</code> تترك أول 7 حروف، وهي طول <code dir="ltr">event: </code>.</li><li><code dir="ltr">JSON.parse</code> تحوّل النص إلى كائن يمكن استخدامه.</li></ol></div><p><strong>تتبعها بيدك:</strong> وصل <code dir="ltr">event: token\ndata: {"te</code>. لا يوجد سطر فارغ، فالنتيجة قائمة فارغة، وكل النص محفوظ. ثم وصل <code dir="ltr">xt":"مرحبا"}\n\n</code>. الآن اكتمل، فيخرج حدث واحد. هذا المثال نفسه هو أول اختبار في <code dir="ltr">core.spec.ts</code>.</p><h3>الخطوة 2: صاحب المحادثة</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/core/assistant.ts</code> — من السؤال إلى آخر كلمة</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">async ask(question: string): Promise&lt;void&gt; {
+  if (this.busy() || !question.trim()) return;
+  const empty = { sources: [], tools: [], cited: [] };
+  this.list.update((all) =&gt; [...all, { role: 'user', text: question, state: 'done', ...empty }, { role: 'assistant', text: '', state: 'writing', ...empty }]);
+  this.busy.set(true);
+  this.running = new AbortController();
+  try {
+    // EventSource can only send GET without headers, so we read the stream with fetch.
+    let reply = await this.send(question, this.running.signal);
+    if (reply.status === 401 &amp;&amp; (await this.session.refresh())) reply = await this.send(question, this.running.signal);
+    if (!reply.ok || !reply.body) {
+      const problem = await reply.json().catch(() =&gt; null);
+      this.patch({ state: 'error', text: problem?.title ?? 'تعذر الاتصال بالمساعد.' });
+      return;
+    }
+    const parse = createEventParser();
+    const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+    for (let part = await reader.read(); !part.done; part = await reader.read()) {
+      for (const event of parse(part.value)) this.apply(event.name, event.data);
+    }
+    if (this.last().state === 'writing') this.patch({ state: 'error' }); // the stream ended without "done"
+  } catch {
+    this.patch({ state: this.running.signal.aborted ? 'stopped' : 'error' });
+  } finally {
+    this.busy.set(false);
+    this.running = null;
+  }
+}
+
+stop(): void { this.running?.abort(); }</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">if (this.busy() || !question.trim()) return;</code> لا نرسل سؤالًا ثانيًا والأول يعمل، ولا نرسل نصًا فارغًا.</li><li><code dir="ltr">this.list.update(...)</code> نضيف رسالتين فورًا: سؤال المستخدم، ورسالة فارغة للمساعد حالتها <code dir="ltr">writing</code>. فيرى المستخدم رد فعل خلال لحظة، قبل أن يجيب الخادم.</li><li><code dir="ltr">new AbortController()</code> جهاز تحكم بزر واحد. نعطي إشارته إلى <code dir="ltr">fetch</code>، وعندما نضغط الزر ينقطع الطلب.</li><li>إذا عاد 401 فالبطاقة انتهت. نجددها ونعيد الطلب <strong>مرة واحدة</strong> فقط.</li><li><code dir="ltr">if (!reply.ok || !reply.body)</code> رفض قبل أن يبدأ البث، مثل انتهاء الرصيد. نقرأ <code dir="ltr">title</code> من <bdi class="enc-inline-ltr bd-one" dir="ltr">ProblemDetails</bdi> ونعرضه كما كتبه الخادم.</li><li><code dir="ltr">TextDecoderStream</code> تحوّل البايتات إلى حروف. الحرف العربي يأخذ بايتين، وقد تقطع الشبكة بينهما. هذه الأداة تنتظر البايت الثاني بدل أن تعرض رمزًا تالفًا.</li><li>حلقة <code dir="ltr">for</code>: اقرأ قطعة، وما دامت لم تنتهِ أعطها للقارئ، وطبّق كل حدث خرج منها، ثم اقرأ التالية.</li><li><code dir="ltr">if (this.last().state === 'writing')</code> بعد انتهاء البث: لم يصل <code dir="ltr">done</code>، أي أن الخط انقطع. نقول ذلك بدل أن نعرض إجابة ناقصة كأنها كاملة.</li><li><code dir="ltr">catch</code> يفرق بين سببين: <code dir="ltr">aborted</code> معناها ضغط المستخدم «إيقاف»، وغيرها عطل.</li><li><code dir="ltr">finally</code> تعمل في كل الحالات: نجاح وفشل وإيقاف. لذلك لا يبقى زر الإرسال مقفلًا أبدًا.</li></ol></div><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/core/assistant.ts</code> — كل حدث يغيّر شيئًا واحدًا</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">private apply(name: string, data: any): void {
+  const message = this.last();
+  switch (name) {
+    case 'started': this.conversationId = data.conversationId; break;
+    case 'sources': this.patch({ sources: data.items }); break;
+    case 'token': this.patch({ text: message.text + data.text }); break;
+    case 'tool': this.patch({ tools: [...message.tools.filter((t) =&gt; t.status !== 'running'), data] }); break;
+    case 'done': this.patch({ state: 'done', cited: data.citations }); break;
+    case 'error': this.patch({ state: 'error', text: message.text || data.message }); break;
+  }
+}
+
+private last(): ChatMessage { return this.list().at(-1)!; }
+
+private patch(change: Partial&lt;ChatMessage&gt;): void {
+  this.list.update((all) =&gt; [...all.slice(0, -1), { ...all.at(-1)!, ...change }]);</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">switch (name)</code> جدول واضح: <code dir="ltr">started</code> يعطينا رقم المحادثة، و<code dir="ltr">sources</code> المصادر، و<code dir="ltr">token</code> كلمة تُضاف، و<code dir="ltr">tool</code> خطوة أداة، و<code dir="ltr">done</code> النهاية.</li><li><code dir="ltr">text: message.text + data.text</code> هذه هي الكتابة كلمة كلمة: النص القديم زائد الجديد.</li><li><code dir="ltr">patch</code> لا تعدّل الرسالة، بل تصنع نسخة جديدة فيها التغيير. الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">signal</bdi> يلاحظ أن القيمة <strong>استُبدلت</strong> فيحدّث الشاشة. لو عدّلنا القديمة في مكانها فلن يلاحظ شيئًا.</li><li><code dir="ltr">[...all.slice(0, -1), {...}]</code> كل الرسائل ما عدا الأخيرة، ثم نسخة معدلة من الأخيرة.</li></ol></div><h3>الخطوة 3: بطاقة في الذاكرة، وتجديد واحد</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/core/session.ts</code> — تجديد بلا فوضى</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">/** Ten requests can fail together, but only one refresh is sent. The others wait for the same promise. */
+refresh(): Promise&lt;boolean&gt; {
+  this.refreshing ??= this.oneTabAtATime(() =&gt; firstValueFrom(
+    this.http.post&lt;Session&gt;('/api/v1/auth/refresh', null, { headers: { 'X-Requested-With': 'shopcore' } }),
+  )).then(
+    (session) =&gt; { this.current.set(session); return true; },
+    () =&gt; { this.current.set(null); return false; },
+  ).finally(() =&gt; { this.refreshing = null; });
+  return this.refreshing;
+}
+
+/** Two tabs share one cookie, and it works once. Without a queue the second tab looks like a thief to the server. */
+private oneTabAtATime&lt;T&gt;(work: () =&gt; Promise&lt;T&gt;): Promise&lt;T&gt; {
+  return 'locks' in navigator ? navigator.locks.request('shopcore-refresh', work) as Promise&lt;T&gt; : work();</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li>تخيل عشرة طلبات فشلت معًا بـ 401. لو جدد كل واحد البطاقة، سترى خدمة الدخول بطاقة قديمة مستخدمة وتظن أنها سرقة.</li><li><code dir="ltr">this.refreshing ??= ...</code> معناها: إذا كان هناك تجديد يعمل فاستخدمه، وإلا فابدأ واحدًا. العشرة ينتظرون نفس النتيجة.</li><li><code dir="ltr">.then(نجح, فشل)</code> عند النجاح نحفظ البطاقة ونعيد <code dir="ltr">true</code>. وعند الفشل نمسح الجلسة ونعيد <code dir="ltr">false</code>.</li><li><code dir="ltr">oneTabAtATime</code> تحل نفس المشكلة بين <strong>تبويبين</strong>. المتغير <code dir="ltr">refreshing</code> يعيش داخل تبويب واحد، لكن الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">cookie</bdi> مشتركة بين التبويبات كلها.</li><li><code dir="ltr">navigator.locks.request</code> طابور يقدمه المتصفح لكل تبويبات الموقع: التبويب الثاني ينتظر حتى ينتهي الأول، ثم يرسل الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">cookie</bdi> <strong>الجديدة</strong>.</li></ol></div><p>لم تكن هذه الحماية موجودة في أول نسخة. جرّبنا الحالتين على المشروع وهو يعمل:</p><div class="codebox output"><div class="codehead"><span class="lang">النتيجة</span></div><pre dir="ltr" tabindex="0"><code>بدون الطابور:  التبويبان 401 و200، وبعدها أي تجديد 401  (خرج المستخدم)
+مع الطابور:    التبويبان 200 و200، وبعدها أي تجديد 200</code></pre></div><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/core/auth.interceptor.ts</code> — ختم على كل طلب</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">export const authInterceptor: HttpInterceptorFn = (request, next) =&gt; {
+  if (!request.url.startsWith('/api/')) return next(request);
+  const store = inject(SessionStore);
+  const router = inject(Router);
+  const signed = () =&gt; request.clone({ setHeaders: { Authorization: `Bearer ${store.token}` } });
+
+  return next(store.token ? signed() : request).pipe(
+    catchError((error: HttpErrorResponse) =&gt; {
+      if (error.status !== 401) return throwError(() =&gt; error);
+      return from(store.refresh()).pipe(switchMap((ok) =&gt; {
+        if (ok) return next(signed());
+        void router.navigateByUrl('/login');
+        return throwError(() =&gt; error);
+      }));
+    }),
+  );
+};</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">if (!request.url.startsWith('/api/'))</code> لا نرسل البطاقة إلى أي عنوان غير عنواننا.</li><li><code dir="ltr">request.clone(...)</code> الطلب لا يُعدّل، فنصنع نسخة عليها البطاقة.</li><li><code dir="ltr">catchError</code> إذا لم يكن الخطأ 401 نمرره كما هو. وإذا كان 401 نجدد، ثم نعيد نفس الطلب ببطاقة جديدة.</li><li>إذا فشل التجديد نذهب إلى صفحة الدخول، ونمرر الخطأ الأصلي حتى تعرف الصفحة أن طلبها لم ينجح.</li></ol></div><h3>الخطوة 4: السلة ومفتاحها</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/core/cart.ts</code> — المفتاح يتغير مع السلة</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">export class CartStore {
+  private readonly items = signal&lt;CartLine[]&gt;([]);
+  /** One key per cart. If the reply is lost and the customer presses "buy" again, the server knows it is the same order. */
+  private key = crypto.randomUUID();
+
+  readonly lines = this.items.asReadonly();
+  readonly count = computed(() =&gt; this.items().reduce((sum, l) =&gt; sum + l.quantity, 0));
+  readonly totalCents = computed(() =&gt; this.items().reduce((sum, l) =&gt; sum + l.quantity * l.product.priceCents, 0));
+  get idempotencyKey(): string { return this.key; }
+
+  add(product: Product): void { this.change(product, +1); }
+  remove(product: Product): void { this.change(product, -1); }
+  clear(): void { this.items.set([]); this.key = crypto.randomUUID(); }
+
+  private change(product: Product, by: number): void {
+    const old = this.items().find((l) =&gt; l.product.id === product.id)?.quantity ?? 0;
+    const quantity = Math.max(0, Math.min(product.stock, 20, old + by));
+    if (quantity === old) return;
+    this.key = crypto.randomUUID(); // a different cart is a different order
+    this.items.update((all) =&gt; old === 0
+      ? [...all, { product, quantity }]
+      : all.map((l) =&gt; (l.product.id === product.id ? { ...l, quantity } : l)).filter((l) =&gt; l.quantity &gt; 0));</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">signal&lt;CartLine[]&gt;([])</code> السلة قائمة تبدأ فارغة. و<code dir="ltr">asReadonly()</code> تعطي الصفحات نسخة للقراءة فقط.</li><li><code dir="ltr">computed(...)</code> المجموع يُحسب من السلة. لا نحفظه في متغير، فلا يمكن أن يختلف عنها.</li><li><code dir="ltr">reduce((sum, l) =&gt; sum + ..., 0)</code> تمر على السطور وتجمع، وتبدأ من صفر.</li><li><code dir="ltr">crypto.randomUUID()</code> مفتاح عشوائي لا يتكرر. هذا هو <code dir="ltr">Idempotency-Key</code> الذي انتظرناه منذ الدرس 03.</li><li>المفتاح ثابت ما دامت السلة ثابتة: ضغطتان على «شراء» ترسلان نفس المفتاح. وعندما تتغير السلة يتغير المفتاح، لأنها أصبحت طلبًا آخر.</li><li><code dir="ltr">Math.max(0, Math.min(product.stock, 20, old + by))</code> لا أقل من صفر، ولا أكثر من المخزون، ولا أكثر من 20. هذه مساعدة للعميل، والقرار النهائي عند الخادم.</li></ol></div><h3>الخطوة 5: الشاشة</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">typescript</bdi></span><span class="ctitle"><code dir="ltr">src/web/src/app/pages/assistant.ts</code> — قالب المحادثة</span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-typescript">&lt;section class="chat card"&gt;
+  &lt;div class="log" #log role="log" aria-live="polite" [attr.aria-busy]="store.busy()"&gt;
+    @for (m of store.messages(); track $index) {
+      &lt;div class="bubble" [class.me]="m.role === 'user'"&gt;
+        @for (t of m.tools; track $index) { &lt;p class="tool" [class]="t.status"&gt;{{ toolText(t.tool) }}@if (t.status === 'needs_approval') { &lt;b&gt;ينتظر موافقة موظف&lt;/b&gt; }&lt;/p&gt; }
+        &lt;p class="text"&gt;{{ m.text }}@if (m.state === 'writing') { &lt;i class="caret"&gt;&lt;/i&gt; }&lt;/p&gt;
+        @if (m.state === 'stopped') { &lt;small class="muted"&gt;أوقفتَ الرد.&lt;/small&gt; }
+        @if (m.state === 'error') { &lt;small class="error"&gt;لم يكتمل الرد.&lt;/small&gt; }
+        @if (m.state === 'done') {
+          @for (s of m.sources; track s.index) {
+            @if (m.cited.includes(s.index)) {
+              &lt;details class="source"&gt;&lt;summary&gt;[{{ s.index }}] {{ s.title }} ← {{ s.heading }}&lt;/summary&gt;&lt;p&gt;{{ s.excerpt }}&lt;/p&gt;&lt;/details&gt;
+            }
+          }
+        }
+      &lt;/div&gt;
+    } @empty {
+      &lt;div class="start"&gt;&lt;h1&gt;كيف أساعدك؟&lt;/h1&gt;
+        &lt;div class="row"&gt;@for (q of examples; track q) { &lt;button class="ghost" type="button" (click)="store.ask(q)"&gt;{{ q }}&lt;/button&gt; }&lt;/div&gt;
+      &lt;/div&gt;
+    }
+  &lt;/div&gt;
+  &lt;form class="row" (ngSubmit)="send()"&gt;
+    &lt;input name="q" maxlength="1000" autocomplete="off" placeholder="اكتب سؤالك" aria-label="سؤالك للمساعد" [(ngModel)]="question"&gt;
+    @if (store.busy()) { &lt;button type="button" class="ghost" (click)="store.stop()"&gt;إيقاف&lt;/button&gt; }
+    @else { &lt;button type="submit"&gt;إرسال&lt;/button&gt; }
+  &lt;/form&gt;
+&lt;/section&gt;</code></pre></div><div class="callout enc-walk"><div class="ctitle">شرح الـ <bdi class="enc-inline-ltr bd-one" dir="ltr">code</bdi> خطوة بخطوة</div><ol><li><code dir="ltr">role="log" aria-live="polite"</code> تقول لقارئ الشاشة: هذه منطقة تُضاف إليها رسائل، اقرأ الجديد عندما تفرغ. المستخدم الكفيف يسمع الإجابة وهي تصل.</li><li><code dir="ltr">@for (m of store.messages(); track $index)</code> حلقة على الرسائل. و<code dir="ltr">track</code> تساعد <bdi class="enc-inline-ltr bd-one" dir="ltr">Angular</bdi> على معرفة ما تغيّر، فلا تعيد رسم كل شيء مع كل كلمة.</li><li><code dir="ltr">{{ m.text }}</code> يعرض النص <strong>كنص</strong>. لو كتب النموذج <code dir="ltr">&lt;script&gt;</code> فستظهر الكلمة على الشاشة ولن تعمل. لا يوجد <code dir="ltr">innerHTML</code> في المشروع كله.</li><li><code dir="ltr">@if (m.cited.includes(s.index))</code> نعرض المصادر التي أشارت إليها الإجابة فعلًا، لا كل ما وجده البحث.</li><li><code dir="ltr">&lt;details&gt;</code> عنصر <bdi class="enc-inline-ltr bd-one" dir="ltr">HTML</bdi> جاهز يفتح ويغلق. يعمل بلوحة المفاتيح وبلا أي <bdi class="enc-inline-ltr bd-one" dir="ltr">JavaScript</bdi> منا.</li><li><code dir="ltr">@if (store.busy())</code> في أثناء الكتابة يتحول زر «إرسال» إلى «إيقاف» في نفس المكان.</li></ol></div><h3>الخطوة 6: اختبر بلا خادم</h3><div class="codebox"><div class="codehead"><span class="lang"><bdi class="enc-inline-ltr bd-one" dir="ltr">bash</bdi></span><span class="ctitle">داخل <bdi class="enc-inline-ltr bd-one" dir="ltr">src/web</bdi></span><button aria-label="Copy code" class="copy" type="button"><bdi class="enc-inline-ltr bd-one" dir="ltr">Copy</bdi></button></div><pre dir="ltr" tabindex="0"><code class="language-bash">npx ng test --watch=false</code></pre></div><p>خمسة اختبارات نجحت: حدث مقطوع من المنتصف، وسلة لا تتجاوز المخزون، ومفتاح يتغير مع السلة، وإجابة تُكتب كلمة كلمة، ورسالة الخادم عند انتهاء الرصيد.</p><div class="callout green"><h4>ماذا سلّمنا الآن، ولمن؟</h4><p>متجر كامل يعمل في المتصفح. لكن من أين يأتي المساعد بالمعلومة؟ هذا هو الدرس 07.</p></div></section><nav aria-label="التنقل بين موضوعات الدرس" class="pager topic-pager"><a class="pv" href="06-Angular-Production-Frontend--t01.html" rel="prev"><small>الموضوع السابق</small><span class="ttl">حالة الواجهة بـ Signals وتجربة streaming احترافية</span></a><a class="nx" href="06-Angular-Production-Frontend--t03.html" rel="next"><small>الموضوع التالي</small><span class="ttl">الأخطاء الشائعة وبوابة القبول</span></a></nav></article><details class="toc" open=""><summary>محتويات الموضوع</summary><nav aria-label="محتويات الموضوع"><a href="#angular-sse"><span class="n"><bdi class="enc-inline-ltr bd-one" dir="ltr">02</bdi></span><span>خدمة Angular SSE مع Signals وإلغاء التوليد عبر AbortController</span></a></nav></details></div><script class="enc-topic-data" type="application/json">{"t": ["06-Angular-Production-Frontend--t01.html", "06-Angular-Production-Frontend--t02.html", "06-Angular-Production-Frontend--t03.html", "06-Angular-Production-Frontend--t04.html"], "ids": ["angular-sse"], "m": {"angular-sse": 1}}</script></main><footer class="footer"><span class="ltr">AI Software Engineer Encyclopedia · V10 · Timber edition</span><span><a href="../index.html">الرئيسية</a></span></footer></div></div></body></html>

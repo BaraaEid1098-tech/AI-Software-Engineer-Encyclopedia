@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  revisionHistoryLimit: 5
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }   # first add a new pod, then remove an old one
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 75   # longer than the longest answer (60 s)
+      securityContext: { runAsNonRoot: true, runAsUser: 1654, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: api } } }
+      containers:
+        - name: api
+          image: shopcore-api
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: ConnectionStrings__Postgres, valueFrom: { secretKeyRef: { name: shopcore, key: app-connection-string } } }
+            - { name: ConnectionStrings__Redis, valueFrom: { secretKeyRef: { name: shopcore, key: redis } } }
+            - { name: Auth__SigningKey, valueFrom: { secretKeyRef: { name: shopcore, key: jwt-signing-key } } }
+            - { name: AiWorker__Url, value: "http://ai-worker:8000" }
+            - { name: TrustProxy, value: "true" }
+            - { name: ASPNETCORE_SHUTDOWNTIMEOUTSECONDS, value: "65" }
+          livenessProbe: { httpGet: { path: /health/live, port: 8080 }, periodSeconds: 10 }
+          readinessProbe: { httpGet: { path: /health/ready, port: 8080 }, periodSeconds: 5 }
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }   # give the network time to stop sending new requests
+          resources: { requests: { cpu: 250m, memory: 256Mi }, limits: { memory: 512Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api }
+spec:
+  selector: { app: api }
+  ports: [{ port: 8080 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: api }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 2
+  maxReplicas: 8
+  metrics: [{ type: Resource, resource: { name: cpu, target: { type: Utilization, averageUtilization: 65 } } }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: api }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: api } }
