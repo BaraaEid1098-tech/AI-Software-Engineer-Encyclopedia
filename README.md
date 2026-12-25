@@ -47,6 +47,7 @@ flowchart LR
     B --> C["🟣 <b>التصميم والتشغيل</b><br/>5 · التصميم<br/>6 · النشر"]
     C --> D["🟢 <b>الذكاء الاصطناعي</b><br/>7 · تعلم الآلة<br/>8 · الـ LLMs<br/>9 · AI في الإنتاج"]
     D --> E["🟠 <b>المنتج</b><br/>10 · البيزنس<br/>11 · التخرج"]
+    E ~~~ Z["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     B -.-> X["⚪ فرع الواجهات<br/>اختياري"] -.-> C
 
     classDef base fill:#1b2433,stroke:#8FB8F0,color:#ffffff
@@ -59,6 +60,7 @@ flowchart LR
     class C ops
     class D ai
     class E prod
+    style Z fill:none,stroke:none
 ```
 
 <div align="center">
@@ -117,11 +119,13 @@ flowchart LR
     P["🧩 المشكلة"] --> M["💡 الفكرة<br/>في صورة"] --> C["⌨️ الـ code<br/>وشرحه"]
     C --> T["🧪 جرّب<br/>بنفسك"] --> Q["❓ اختبر<br/>نفسك"] --> N["⭐ تضيء<br/>النجمة"]
     Q -. "لم أفهم" .-> M
+    N ~~~ Z["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
 
     classDef n fill:#15151b,stroke:#EBCB87,color:#ffffff
     classDef ok fill:#16291f,stroke:#7FD9A8,color:#ffffff
     class P,M,C,T,Q n
     class N ok
+    style Z fill:none,stroke:none
 ```
 
 <table>
